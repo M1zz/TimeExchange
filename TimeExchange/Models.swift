@@ -347,6 +347,13 @@ enum Week {
         (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: monday) }
     }
 
+    /// 집계에 넣을 마지막 요일. 오늘이 속한 주면 오늘, 지난 주면 6, 아직 오지 않은 주면 -1.
+    static func throughIndex(monday: Date, today: Date = .now, calendar: Calendar = .current) -> Int {
+        let today = calendar.startOfDay(for: today)
+        if let i = days(from: monday, calendar: calendar).firstIndex(of: today) { return i }
+        return monday < today ? 6 : -1
+    }
+
     /// 월급은 달 단위로 들어오므로 배분도 달 단위로 묶는다.
     static func monthKey(of date: Date, calendar: Calendar = .current) -> Int {
         let c = calendar.dateComponents([.year, .month], from: date)
@@ -374,6 +381,8 @@ enum Fmt {
         if signed { return (v >= 0 ? "+" : "−") + s + "h" }
         return (v < 0 ? "−" : "") + s + "h"
     }
+    /// 칸의 길이는 모두 정수 시간이므로 소수점 없이 읽는다.
+    static func wholeHours(_ v: Double) -> String { String(format: "%.0f시간", v) }
     static func ratio(_ v: Double) -> String { String(format: "%.2f", v) }
     static func percent(_ v: Double) -> String { String(format: "%.0f%%", v) }
 

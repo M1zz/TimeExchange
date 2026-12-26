@@ -1,0 +1,71 @@
+import SwiftData
+import XCTest
+@testable import TimeExchange
+
+/// 2026-12-21(월)부터의 한 주를 기준으로 삼는다.
+enum Fixture {
+    static let calendar: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Asia/Seoul")!
+        return c
+    }()
+
+    static let monday = calendar.date(from: DateComponents(year: 2026, month: 12, day: 21))!
+
+    static func day(_ offset: Int) -> Date {
+        calendar.date(byAdding: .day, value: offset, to: monday)!
+    }
+}
+
+final class MyTimeTests: XCTestCase {
+    private func measure(_ cells: [TimeCell], today: Int, monday: Date = Fixture.monday) -> MyTime {
+        MyTime(monday: monday, cells: cells, today: Fixture.day(today), calendar: Fixture.calendar)
+    }
+
+    func test_누린_시간과_심은_시간만_시간_길이로_더한다() {
+        let t = measure([
+            TimeCell(day: Fixture.day(0), slot: .night, color: .joy),       // 7
+            TimeCell(day: Fixture.day(1), slot: .lunch, color: .seed),      // 2
+            TimeCell(day: Fixture.day(1), slot: .forenoon, color: .sold),   // 3
+            TimeCell(day: Fixture.day(2), slot: .dawn, color: .care)        // 2
+        ], today: 7)
+        XCTAssertEqual(t.mine, 9)
+        XCTAssertEqual(t.recorded, 14)
+        XCTAssertEqual(t.pastHours, 168)
+        XCTAssertEqual(t.fog, 154)
+        XCTAssertEqual(t.share, 9.0 / 168, accuracy: 0.0001)
+    }
+
+    func test_주_중간이면_오늘까지만_분모에_넣는다() {
+        let t = measure([
+            TimeCell(day: Fixture.day(0), slot: .evening, color: .joy),
+            TimeCell(day: Fixture.day(4), slot: .evening, color: .joy)      // 아직 오지 않은 날
+        ], today: 1)
+        XCTAssertEqual(t.pastHours, 48)
+        XCTAssertEqual(t.mine, 3)
+    }
+
+    func test_다른_주의_칸은_세지_않는다() {
+        let t = measure([
+            TimeCell(day: Fixture.day(-1), slot: .night, color: .joy),
+            TimeCell(day: Fixture.day(7), slot: .night, color: .joy)
+        ], today: 7)
+        XCTAssertEqual(t.recorded, 0)
+    }
+
+    func test_아직_오지_않은_주는_0으로_나누지_않는다() {
+        let t = measure([], today: -1)
+        XCTAssertEqual(t.pastHours, 0)
+        XCTAssertEqual(t.share, 0)
+    }
+
+    func test_흐름은_처음_기록한_주부터_이번_주까지다() {
+        let cells = [
+            TimeCell(day: Fixture.day(-14), slot: .lunch, color: .seed),
+            TimeCell(day: Fixture.day(0), slot: .night, color: .joy)
+        ]
+        let weeks = MyTime.recentWeeks(cells: cells, today: Fixture.day(0), calendar: Fixture.calendar)
+        XCTAssertEqual(weeks.map(\.monday), [Fixture.day(-14), Fixture.day(-7), Fixture.day(0)])
+        XCTAssertEqual(weeks.map(\.mine), [2, 0, 7])
+    }
+}

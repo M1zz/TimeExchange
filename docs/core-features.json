@@ -1,0 +1,25 @@
+{
+  "features": [
+    {
+      "id": "my-time",
+      "test": "TimeExchangeTests/MyTimeTests",
+      "title": "한 주에 나를 위해 쓴 시간 재기",
+      "steps": ["색칠판에서 누렸다와 심었다를 칠한다", "나를 위한 시간을 본다"],
+      "expect": "칠한 칸의 길이만큼 시간이 늘고, 지나간 시간 전체에 대한 비율이 나온다"
+    },
+    {
+      "id": "weekly-reading",
+      "test": "TimeExchangeTests/WeeklyReadingTests",
+      "title": "색마다 붙은 돈을 따로 읽기",
+      "steps": ["칸에 입금액, 쓴 돈, 운영비를 적는다", "주간 읽기를 연다"],
+      "expect": "색마다 금액이 따로 나오고, 회수한 돈은 그 자산의 파란 칸 전체로 나뉜다"
+    },
+    {
+      "id": "buy-time",
+      "test": "TimeExchangeTests/ExchangeTests",
+      "title": "돈으로 산 시간이 이득인지 보기",
+      "steps": ["돌봤다 칸에 지불액과 돌려받은 시간을 적는다"],
+      "expect": "내 시급보다 싸게 사면 시간이 늘고, 비싸게 사면 줄어든 것으로 나온다"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// 주간 읽기. 다섯 줄이고 총점이 없다.
+/// 주간 읽기. 나를 위한 시간을 먼저 재고, 그 아래 다섯 줄을 나란히 둔다. 총점은 없다.
 struct WeeklyReadingView: View {
     @Environment(\.modelContext) private var context
     @Environment(BoardState.self) private var board
@@ -22,10 +22,10 @@ struct WeeklyReadingView: View {
     private var days: [Date] { Week.days(from: board.monday, calendar: calendar) }
 
     private var throughIndex: Int {
-        let today = calendar.startOfDay(for: .now)
-        if let i = days.firstIndex(where: { calendar.isDate($0, inSameDayAs: today) }) { return i }
-        return board.monday < today ? 6 : -1
+        Week.throughIndex(monday: board.monday, calendar: calendar)
     }
+
+    private var recentWeeks: [MyTime] { MyTime.recentWeeks(cells: allCells, calendar: calendar) }
 
     private var profile: RateProfile {
         RateProfile(monthlyNetPay: monthlyNetPay,
@@ -54,6 +54,10 @@ struct WeeklyReadingView: View {
                 ScrollView {
                     VStack(spacing: 14) {
                         weekBar
+                        MyTimePanel(time: MyTime(monday: board.monday, cells: allCells, calendar: calendar))
+                        if recentWeeks.count > 1 {
+                            MyTimeTrend(weeks: recentWeeks, monday: Bindable(board).monday)
+                        }
                         readingPanel
                         recoveryPanel
                         principle
@@ -95,7 +99,7 @@ struct WeeklyReadingView: View {
     // MARK: 다섯 줄
 
     private var readingPanel: some View {
-        Panel(title: "네 숫자는 합산하지 않습니다") {
+        Panel(title: "색마다 붙은 돈은 합산하지 않습니다") {
             VStack(alignment: .leading, spacing: 16) {
                 soldLine
                 seedLine
@@ -285,7 +289,7 @@ struct WeeklyReadingView: View {
 
     private var principle: some View {
         Panel(title: "왜 합산하지 않는가") {
-            Text("판 시간, 심은 시간, 누린 시간, 돌본 시간은 단위가 다릅니다. 하나의 점수로 합치는 순간 올릴 대상이 생기고, 사람은 점수를 올리려고 삶을 바꿉니다. 재무제표가 매출과 자산과 비용을 한 칸에 더하지 않는 것과 같은 이유로, 이 화면은 나란히만 둡니다.")
+            Text("시간은 같은 단위라 길이를 잴 수 있습니다. 하지만 거기 붙은 돈은 수익, 회수, 원가, 운영비로 뜻이 다릅니다. 하나의 점수로 합치는 순간 올릴 대상이 생기고, 사람은 점수를 올리려고 삶을 바꿉니다. 재무제표가 매출과 자산과 비용을 한 칸에 더하지 않는 것과 같은 이유로, 돈은 나란히만 둡니다.")
                 .font(.body)
                 .foregroundStyle(Palette.mute)
         }

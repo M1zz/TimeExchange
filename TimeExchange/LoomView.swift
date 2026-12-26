@@ -76,9 +76,7 @@ struct LoomView: View {
 
     /// 집계에 넣을 마지막 요일. 아직 오지 않은 칸은 칠할 수도, 읽을 수도 없다.
     private var throughIndex: Int {
-        let today = calendar.startOfDay(for: .now)
-        if let i = days.firstIndex(where: { calendar.isDate($0, inSameDayAs: today) }) { return i }
-        return board.monday < today ? 6 : -1
+        Week.throughIndex(monday: board.monday, calendar: calendar)
     }
 
     private var lookup: [String: TimeCell] {
@@ -104,6 +102,9 @@ struct LoomView: View {
                         if isBlankWeek { invitation }
                         loomGrid
                         palette
+                        if !isBlankWeek {
+                            MyTimePanel(time: MyTime(monday: board.monday, cells: allCells, calendar: calendar))
+                        }
                         legend
                     }
                     .padding(.horizontal, 16)
