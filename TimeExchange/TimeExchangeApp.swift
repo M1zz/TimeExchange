@@ -17,8 +17,11 @@ struct TimeExchangeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(board)
+            #if DEBUG
+            if ShotScene.name != nil { ShotScene() } else { ContentView().environment(board) }
+            #else
+            ContentView().environment(board)
+            #endif
         }
         .modelContainer(for: [TimeCell.self, Recovery.self, Exchange.self])
     }

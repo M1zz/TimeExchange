@@ -17,7 +17,7 @@ struct WeekInterviewView: View {
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \TimeCell.day) private var allCells: [TimeCell]
 
-    @State private var step = 0
+    @State var step = 0
     /// 이미 켜 둔 사람에게는 다시 권하지 않는다. 여기서 켠 스위치가 사라지지 않도록 열 때의 값만 본다.
     @State private var reminderWasOn = UserDefaults.standard.bool(forKey: "reminderOn")
     /// 전표가 붙어 있어 손대지 않은 칸. 마지막에 한 번만 알린다.
