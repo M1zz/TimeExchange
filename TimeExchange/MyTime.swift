@@ -2,21 +2,22 @@ import Foundation
 
 /// 한 주의 시간 중 얼마가 나를 위해 쓰였는가.
 ///
-/// 새로 묻지 않고 이미 칠한 색에서 읽는다. 누린 시간과 심은 시간은 나를 위한 시간이고,
-/// 돌본 시간은 생활이 굴러가게 한 시간, 판 시간은 돈을 받고 내준 시간이다.
+/// 누린 시간과 심은 시간, 그리고 돌본 시간 중 운동이거나 나를 위해 썼다고 직접 고른 시간이다.
+/// 나머지 돌본 시간은 생활이 굴러가게 한 시간, 판 시간은 돈을 받고 내준 시간이다.
 /// 칸은 길이가 다르므로(점심 2시간, 밤 7시간) 칸 수가 아니라 시간으로 잰다.
 struct MyTime: Identifiable {
-    /// 나를 위한 시간으로 세는 색. 정의는 여기 한 곳에만 있다.
-    static let colors: [TimeColor] = [.joy, .seed]
-    /// 막대에 놓는 순서. 나를 위한 색을 앞에 모아 길이로 바로 읽히게 한다.
-    static let barOrder: [TimeColor] = colors + [.care, .sold]
-
     static let hoursPerWeek = 7.0 * 24.0
 
     let monday: Date
     /// 이 주에서 지나간 날의 시간. 비율의 분모다.
     let pastHours: Double
-    private let hoursByColor: [TimeColor: Double]
+    let joy: Double
+    let seed: Double
+    /// 나를 위한 돌봄.
+    let selfCare: Double
+    /// 그 밖의 돌봄.
+    let otherCare: Double
+    let sold: Double
 
     var id: Date { monday }
 
@@ -25,15 +26,19 @@ struct MyTime: Identifiable {
         let through = Week.throughIndex(monday: monday, today: today, calendar: calendar)
         let days = Set(Week.days(from: monday, calendar: calendar).prefix(through + 1))
         pastHours = Double(days.count) * 24
-        hoursByColor = cells
-            .filter { days.contains(calendar.startOfDay(for: $0.day)) }
-            .reduce(into: [:]) { $0[$1.color, default: 0] += $1.slot.hours }
+        let past = cells.filter { days.contains(calendar.startOfDay(for: $0.day)) }
+        func hours(_ color: TimeColor, mine: Bool) -> Double {
+            past.filter { $0.color == color && $0.isMine == mine }.reduce(0) { $0 + $1.slot.hours }
+        }
+        joy = hours(.joy, mine: true)
+        seed = hours(.seed, mine: true)
+        selfCare = hours(.care, mine: true)
+        otherCare = hours(.care, mine: false)
+        sold = hours(.sold, mine: false)
     }
 
-    func hours(_ color: TimeColor) -> Double { hoursByColor[color] ?? 0 }
-
-    var mine: Double { Self.colors.reduce(0) { $0 + hours($1) } }
-    var recorded: Double { hoursByColor.values.reduce(0, +) }
+    var mine: Double { joy + seed + selfCare }
+    var recorded: Double { mine + otherCare + sold }
     /// 무엇이었는지 모르는 시간.
     var fog: Double { max(0, pastHours - recorded) }
 

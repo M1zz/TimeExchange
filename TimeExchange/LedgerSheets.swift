@@ -19,6 +19,8 @@ struct LedgerSheet: View {
     @State private var tagText = ""
     /// 노랑 전용 — 이 칸의 돈이 월급에서 나오는가.
     @State private var fromSalary = false
+    /// 초록 전용 — 나를 위한 돌봄이었나.
+    @State private var selfCare: SelfCare?
     // 초록 전용 — 출금
     @State private var costText = ""
     @State private var toColor: TimeColor?
@@ -254,6 +256,23 @@ struct LedgerSheet: View {
 
     @ViewBuilder
     private var careFields: some View {
+        Section {
+            Picker("나를 위해 썼나요?", selection: $selfCare) {
+                Text("아니요").tag(SelfCare?.none)
+                Text("네").tag(SelfCare?.some(.chosen))
+                Text("운동").tag(SelfCare?.some(.exercise))
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+            .tint(Palette.care)
+        } header: {
+            Text("나를 위해 썼나요?")
+        } footer: {
+            Text("운동은 언제나 나를 위한 시간입니다. 잠이나 밥은 나를 위해 썼다고 느꼈을 때만 «네»를 고르세요.")
+                .font(.body)
+        }
+        .listRowBackground(Palette.panel)
+
         Section("운영비") {
             amountField(text: $wonText, placeholder: "없으면 비움")
         }
@@ -360,7 +379,7 @@ struct LedgerSheet: View {
 
     /// 원래 색으로 돌아오면 붙어 있던 전표도 돌아온다. 다른 색으로 가면 비운다.
     private func colorChanged() {
-        if let cell, color == cell.color { restoreFromCell() } else { wonText = ""; tagText = ""; fromSalary = false }
+        if let cell, color == cell.color { restoreFromCell() } else { wonText = ""; tagText = ""; fromSalary = false; selfCare = nil }
         if color != .care { costText = ""; toColor = nil }
     }
 
@@ -368,6 +387,7 @@ struct LedgerSheet: View {
         wonText = cell?.won.map { String(Int($0)) } ?? ""
         tagText = cell?.tag ?? ""
         fromSalary = cell?.fromSalary ?? false
+        selfCare = cell?.selfCare
     }
 
     private func save() {
@@ -387,6 +407,7 @@ struct LedgerSheet: View {
         }
 
         target.fromSalary = (color == .sold) && fromSalary
+        target.selfCare = color == .care ? selfCare : nil
         // 월급 칸에는 금액도 태그도 붙이지 않는다. 붙이는 순간 배분과 이중 계상이 된다.
         if color.takesAmount { target.won = target.fromSalary ? nil : parse(wonText) }
         if color.takesTag {

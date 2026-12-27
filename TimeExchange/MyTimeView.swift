@@ -5,7 +5,7 @@ struct MyTimePanel: View {
     let time: MyTime
 
     var body: some View {
-        Panel(title: "나를 위한 시간 · 누렸다 + 심었다") {
+        Panel(title: "나를 위한 시간") {
             if time.recorded == 0 {
                 Text("아직 칠한 칸이 없어 알 수 없습니다.")
                     .font(.body)
@@ -32,7 +32,16 @@ struct MyTimePanel: View {
                 .frame(height: 16)
 
             VStack(spacing: 6) {
-                ForEach(MyTime.barOrder) { row($0.tint, $0.label, time.hours($0)) }
+                row(Palette.joy, "누렸다", time.joy)
+                row(Palette.seed, "심었다", time.seed)
+                row(Palette.care, "나를 위한 돌봄", time.selfCare)
+                Text("그 밖의 시간")
+                    .font(.body)
+                    .foregroundStyle(Palette.mute)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 8)
+                row(Palette.sold, "팔았다", time.sold)
+                row(Palette.care, "그 밖의 돌봄", time.otherCare)
                 row(Palette.fog, "안개", time.fog)
             }
         }
@@ -99,8 +108,10 @@ private struct MyTimeBar: View {
     /// 막대 전체 너비가 뜻하는 시간.
     let total: Double
 
+    /// 나를 위한 시간을 앞에 모은다. 두 초록은 사이에 노랑을 두어 서로 붙지 않게 한다.
     private var segments: [(tint: Color, hours: Double)] {
-        (MyTime.barOrder.map { ($0.tint, time.hours($0)) } + [(Palette.fog, time.fog)])
+        [(Palette.joy, time.joy), (Palette.seed, time.seed), (Palette.care, time.selfCare),
+         (Palette.sold, time.sold), (Palette.care, time.otherCare), (Palette.fog, time.fog)]
             .filter { $0.1 > 0 }
     }
 

@@ -91,6 +91,14 @@ enum Slot: Int, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// 돌봤다 중에서 나를 위한 시간으로 세는 것. 표시가 없으면 세지 않는다.
+///
+/// 같은 잠이라도 나를 위해 잤는지는 본인만 안다. 그래서 앱이 짐작하지 않고 직접 고른 것만 센다.
+/// 운동은 예외다. 언제나 나를 위한 시간이다.
+enum SelfCare: String, CaseIterable {
+    case chosen, exercise
+}
+
 // MARK: - 칸
 
 /// 칠해진 칸 하나. 안개 칸은 저장하지 않는다. 기록이 없는 것이 곧 안개다.
@@ -110,21 +118,38 @@ final class TimeCell {
     /// 그래서 이 칸에는 금액을 붙이지 않고, 그 달의 월급을 이런 칸들로 나눈다.
     /// 파랑의 회수와 같은 구조다.
     var fromSalary: Bool = false
+    /// 초록 전용. 나를 위한 돌봄이었는가.
+    var selfCareRaw: String?
 
-    init(day: Date, slot: Slot, color: TimeColor, won: Double? = nil, tag: String? = nil, fromSalary: Bool = false) {
+    init(day: Date, slot: Slot, color: TimeColor, won: Double? = nil, tag: String? = nil, fromSalary: Bool = false, selfCare: SelfCare? = nil) {
         self.day = day
         self.slotRaw = slot.rawValue
         self.colorRaw = color.rawValue
         self.won = won
         self.tag = tag
         self.fromSalary = fromSalary
+        self.selfCareRaw = selfCare?.rawValue
     }
 
     var slot: Slot { Slot(rawValue: slotRaw) ?? .dawn }
     var color: TimeColor { TimeColor(rawValue: colorRaw) ?? .care }
 
+    var selfCare: SelfCare? {
+        get { selfCareRaw.flatMap(SelfCare.init(rawValue:)) }
+        set { selfCareRaw = newValue?.rawValue }
+    }
+
+    /// 나를 위한 시간인가. 정의는 여기 한 곳에만 있다.
+    var isMine: Bool {
+        switch color {
+        case .joy, .seed: true
+        case .care:       selfCare != nil
+        case .sold:       false
+        }
+    }
+
     /// 전표가 붙어 있는가. 색을 바꾸면 사라지는 것이 이것이다.
-    var hasLedger: Bool { won != nil || (tag?.isEmpty == false) || fromSalary }
+    var hasLedger: Bool { won != nil || (tag?.isEmpty == false) || fromSalary || selfCare != nil }
 
     /// 색을 바꾼다. 계정과목이 바뀌면 전표 이월은 회계상 틀리므로 함께 비운다.
     func repaint(to color: TimeColor) {
@@ -132,6 +157,7 @@ final class TimeCell {
         self.won = nil
         self.tag = nil
         self.fromSalary = false
+        self.selfCareRaw = nil
     }
 }
 

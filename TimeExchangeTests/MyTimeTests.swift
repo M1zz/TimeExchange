@@ -36,6 +36,26 @@ final class MyTimeTests: XCTestCase {
         XCTAssertEqual(t.share, 9.0 / 168, accuracy: 0.0001)
     }
 
+    func test_돌봄은_운동이거나_직접_고른_칸만_센다() {
+        let t = measure([
+            TimeCell(day: Fixture.day(0), slot: .night, color: .care),                          // 고르지 않은 잠 7
+            TimeCell(day: Fixture.day(1), slot: .night, color: .care, selfCare: .chosen),       // 나를 위한 잠 7
+            TimeCell(day: Fixture.day(1), slot: .dawn, color: .care, selfCare: .exercise)       // 운동 2
+        ], today: 7)
+        XCTAssertEqual(t.selfCare, 9)
+        XCTAssertEqual(t.otherCare, 7)
+        XCTAssertEqual(t.mine, 9)
+        XCTAssertEqual(t.recorded, 16)
+    }
+
+    func test_색을_바꾸면_나를_위한_표시도_지워진다() {
+        let cell = TimeCell(day: Fixture.day(0), slot: .dawn, color: .care, selfCare: .exercise)
+        XCTAssertTrue(cell.hasLedger)
+        cell.repaint(to: .sold)
+        cell.repaint(to: .care)
+        XCTAssertFalse(cell.isMine)
+    }
+
     func test_주_중간이면_오늘까지만_분모에_넣는다() {
         let t = measure([
             TimeCell(day: Fixture.day(0), slot: .evening, color: .joy),

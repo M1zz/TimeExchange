@@ -46,8 +46,11 @@ struct WeekInterviewView: View {
              hint: "밥, 청소, 이동, 병원, 돌봄. 제일 기억이 안 나는 색이니 기억나는 것만.")
     ]
 
-    private var isSummary: Bool { step >= steps.count }
-    private var current: Step? { isSummary ? nil : steps[step] }
+    /// 색을 다 칠한 뒤, 돌본 칸 중 나를 위한 것을 스스로 고르는 자리.
+    private var isSelfCare: Bool { step == steps.count }
+    private var isSummary: Bool { step > steps.count }
+    private var current: Step? { step < steps.count ? steps[step] : nil }
+    private var hasCare: Bool { weekCells.contains { $0.color == .care } }
 
     private var days: [Date] { Week.days(from: monday, calendar: calendar) }
 
@@ -66,6 +69,8 @@ struct WeekInterviewView: View {
                         progress
                         if let current {
                             questionBlock(current)
+                        } else if isSelfCare {
+                            selfCareBlock
                         } else {
                             summary
                         }
@@ -93,9 +98,9 @@ struct WeekInterviewView: View {
 
     private var progress: some View {
         HStack(spacing: 6) {
-            ForEach(0..<steps.count, id: \.self) { i in
+            ForEach(0...steps.count, id: \.self) { i in
                 Capsule()
-                    .fill(i <= step ? (i < steps.count ? steps[min(i, steps.count - 1)].color.tint : Palette.text) : Palette.line)
+                    .fill(i <= step ? steps[min(i, steps.count - 1)].color.tint : Palette.line)
                     .frame(height: 4)
             }
         }
@@ -125,6 +130,33 @@ struct WeekInterviewView: View {
 
             Text("문질러 칠하세요. 기억나지 않으면 그냥 넘어가면 됩니다. 안 칠한 칸은 안개로 남습니다.")
                 .font(.subheadline)
+                .foregroundStyle(Palette.mute)
+        }
+    }
+
+    // MARK: 나를 위한 돌봄
+
+    private var selfCareBlock: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 8) {
+                    ColorDot(color: Palette.care)
+                    Text(TimeColor.care.label)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Palette.care)
+                }
+                Text("그중 나를 위해 쓴 시간은요?")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(Palette.text)
+                Text("운동은 언제나 나를 위한 시간이니 고르세요. 잠이나 밥은 나를 위해 썼다고 느꼈을 때만 고르면 됩니다.")
+                    .font(.body)
+                    .foregroundStyle(Palette.mute)
+            }
+
+            grid(for: .care, choosingSelfCare: true)
+
+            Text("초록 칸을 누르면 표시됩니다. 고르지 않은 칸은 그 밖의 돌봄으로 남습니다.")
+                .font(.body)
                 .foregroundStyle(Palette.mute)
         }
     }
@@ -197,7 +229,7 @@ struct WeekInterviewView: View {
         headerH + gap + CGFloat(Slot.allCases.count) * cellH + CGFloat(Slot.allCases.count - 1) * gap
     }
 
-    private func grid(for color: TimeColor) -> some View {
+    private func grid(for color: TimeColor, choosingSelfCare: Bool = false) -> some View {
         Panel {
             GeometryReader { geo in
                 let cellW = max(1, (geo.size.width - labelW - 7 * gap) / 7)
@@ -222,14 +254,20 @@ struct WeekInterviewView: View {
                                 .foregroundStyle(Palette.mute)
                                 .frame(width: labelW, alignment: .trailing)
                             ForEach(0..<7, id: \.self) { col in
-                                cellView(col: col, slot: slot, brush: color)
-                                    .frame(width: cellW, height: cellH)
+                                Group {
+                                    if choosingSelfCare {
+                                        selfCareCell(col: col, slot: slot)
+                                    } else {
+                                        cellView(col: col, slot: slot, brush: color)
+                                    }
+                                }
+                                .frame(width: cellW, height: cellH)
                             }
                         }
                     }
                 }
                 .contentShape(Rectangle())
-                .modifier(PaintDrag(active: true) { location in
+                .modifier(PaintDrag(active: !choosingSelfCare) { location in
                     guard let spot = hit(location, cellW: cellW) else { return }
                     paint(spot, color: color)
                 } onEnd: {})
@@ -257,6 +295,31 @@ struct WeekInterviewView: View {
         .disabled(future)
         .accessibilityLabel("\(Week.dayLabels[col])요일 \(slot.label)")
         .accessibilityValue(cell?.color.label ?? "안개")
+    }
+
+    private func selfCareCell(col: Int, slot: Slot) -> some View {
+        let cell = lookup[key(days[col], slot)]
+        let isCare = cell?.color == .care && col <= throughIndex
+        return Button {
+            // 운동으로 적은 칸은 언제나 나를 위한 시간이라 여기서 끄지 않는다.
+            guard let cell, cell.selfCare != .exercise else { return }
+            cell.selfCare = cell.selfCare == nil ? .chosen : nil
+        } label: {
+            RoundedRectangle(cornerRadius: 6)
+                .fill(cell?.color.tint ?? Palette.fog)
+                .opacity(isCare ? 1 : 0.25)
+                .overlay {
+                    if let selfCare = cell?.selfCare {
+                        Image(systemName: selfCare == .exercise ? "figure.run" : "checkmark")
+                            .font(.body.weight(.bold))
+                            .foregroundStyle(Palette.ink)
+                    }
+                }
+        }
+        .buttonStyle(.plain)
+        .disabled(!isCare)
+        .accessibilityLabel("\(Week.dayLabels[col])요일 \(slot.label)")
+        .accessibilityValue(isCare ? (cell?.selfCare == nil ? "그 밖의 돌봄" : "나를 위한 돌봄") : "돌본 시간 아님")
     }
 
     private func hit(_ p: CGPoint, cellW: CGFloat) -> CellSpot? {
@@ -363,20 +426,26 @@ struct WeekInterviewView: View {
         }
     }
 
+    /// 돌본 칸이 없으면 고를 것도 없으므로 그 질문은 건너뛴다.
+    private func move(_ delta: Int) {
+        step += delta
+        if isSelfCare && !hasCare { step += delta }
+    }
+
     // MARK: 아래 버튼
 
     private var footer: some View {
         HStack(spacing: 10) {
             if step > 0 {
-                Button("뒤로") { step -= 1 }
+                Button("뒤로") { move(-1) }
                     .font(.body)
                     .padding(.vertical, 14).padding(.horizontal, 20)
                     .background(Palette.panel, in: RoundedRectangle(cornerRadius: 12))
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Palette.line))
                     .foregroundStyle(Palette.text)
             }
-            Button(isSummary ? "마치기" : (step == steps.count - 1 ? "다 됐습니다" : "다음")) {
-                if isSummary { dismiss() } else { step += 1 }
+            Button(isSummary ? "마치기" : (isSelfCare ? "다 됐습니다" : "다음")) {
+                if isSummary { dismiss() } else { move(1) }
             }
             .font(.body.weight(.semibold))
             .frame(maxWidth: .infinity)
