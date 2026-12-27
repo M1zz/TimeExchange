@@ -242,7 +242,7 @@ struct LoomView: View {
                             Text(slot.label)
                                 .font(.body)
                                 .lineLimit(1)
-                                .minimumScaleFactor(0.8)
+                                .minimumScaleFactor(0.5)
                                 .foregroundStyle(Palette.mute)
                                 .frame(width: labelW, alignment: .trailing)
                             ForEach(0..<7, id: \.self) { col in
@@ -312,20 +312,8 @@ struct LoomView: View {
     private func paint(_ spot: CellSpot) {
         guard spot.dayIndex <= throughIndex else { return }
         let day = calendar.startOfDay(for: days[spot.dayIndex])
-        let existing = lookup[key(day, spot.slot)]
-
-        guard let color = tool.paintColor else {        // 안개로 지우기
-            guard let existing else { return }
-            if existing.hasLedger { note(spot); return }
-            context.delete(existing)
-            return
-        }
-        if existing?.color == color { return }
-        if let existing {
-            if existing.hasLedger { note(spot); return }
-            existing.repaint(to: color)
-        } else {
-            context.insert(TimeCell(day: day, slot: spot.slot, color: color))
+        if !Brush.paint(tool.paintColor, day: day, slot: spot.slot, existing: lookup[key(day, spot.slot)], in: context) {
+            note(spot)
         }
     }
 
@@ -380,7 +368,7 @@ struct LoomView: View {
                 Text(t.label)
                     .font(.body)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .minimumScaleFactor(0.5)
             }
             .foregroundStyle(on ? Palette.text : Palette.mute)
             .frame(maxWidth: .infinity)

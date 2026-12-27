@@ -2158,22 +2158,22 @@
         }
       }
     },
+    "예: 내 앱, 블로그 글" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. my app, my blog"
+          }
+        }
+      }
+    },
     "예: 멘토링, 외주, 강의" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "e.g. mentoring, freelance, teaching"
-          }
-        }
-      }
-    },
-    "예: 환전소 앱, devkoan 글" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. my app, my blog"
           }
         }
       }
@@ -3088,12 +3088,12 @@
         }
       }
     },
-    "초록은 유일하게 돈으로 되살 수 있는 색입니다. 가사 대행과 택시가 그 거래입니다. 지불액을 넣고 무엇으로 바꿀지 고르면, 칸이 실제로 새 색이 되고 출금 기록이 하나 생깁니다. 여기서 색칠판과 환전소가 이어집니다." : {
+    "초록은 유일하게 돈으로 되살 수 있는 색입니다. 가사 대행과 택시가 그 거래입니다. 지불액을 넣고 무엇으로 바꿀지 고르면, 칸이 실제로 새 색이 되고 출금 기록이 하나 생깁니다. 여기서 색칠판과 장부가 이어집니다." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Green is the only color you can buy back with money. A cleaner or a taxi is that trade. Enter what you paid and choose what it becomes, and the block really changes color and a withdrawal is recorded. This is where the board meets the exchange."
+            "value" : "Green is the only color you can buy back with money. A cleaner or a taxi is that trade. Enter what you paid and choose what it becomes, and the block really changes color and a withdrawal is recorded. This is where the board meets the ledger."
           }
         }
       }

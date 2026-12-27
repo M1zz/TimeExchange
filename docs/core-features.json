@@ -1,6 +1,13 @@
 {
   "features": [
     {
+      "id": "ask-week",
+      "test": "TimeExchangeTests/BrushTests",
+      "title": "질문에 답해 한 주 칠하기",
+      "steps": ["«한 주 묻기»에서 기억나는 칸을 칠한다", "돌본 칸 중 나를 위한 것을 고른다", "마지막 장을 본다"],
+      "expect": "칠한 만큼 나를 위한 시간이 나오고, 전표가 붙은 칸은 그대로 남는다"
+    },
+    {
       "id": "my-time",
       "test": "TimeExchangeTests/MyTimeTests",
       "title": "한 주에 나를 위해 쓴 시간 재기",
@@ -20,6 +27,13 @@
       "title": "돈으로 산 시간이 이득인지 보기",
       "steps": ["돌봤다 칸에 지불액과 돌려받은 시간을 적는다"],
       "expect": "내 시급보다 싸게 사면 시간이 늘고, 비싸게 사면 줄어든 것으로 나온다"
+    },
+    {
+      "id": "share-week",
+      "test": "TimeExchangeTests/ShareImageTests",
+      "title": "한 주를 그림으로 내보내기",
+      "steps": ["그림으로 공유를 누른다"],
+      "expect": "색칠한 한 주와 나를 위한 시간이 담긴 그림이 나온다"
     }
   ]
 }

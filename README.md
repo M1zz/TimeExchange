@@ -1,4 +1,6 @@
-# 시간 환전소 (TimeExchange)
+# 내 몫의 시간 (Time for Me)
+
+저장소와 번들 ID는 처음 이름인 TimeExchange를 그대로 쓴다.
 
 시간을 **색으로** 기록하고, 색마다 다른 방식으로 돈을 붙이는 iOS 앱.
 

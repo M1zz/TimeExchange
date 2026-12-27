@@ -106,7 +106,7 @@ struct LedgerSheet: View {
                     .fill(tint)
                     .frame(width: 28, height: 28)
                     .overlay(Circle().strokeBorder(on ? Palette.text : .clear, lineWidth: 2))
-                Text(label).font(.body).lineLimit(1).minimumScaleFactor(0.75)
+                Text(label).font(.body).lineLimit(1).minimumScaleFactor(0.5)
             }
             .foregroundStyle(on ? Palette.text : Palette.mute)
             .frame(maxWidth: .infinity)
@@ -185,7 +185,7 @@ struct LedgerSheet: View {
     @ViewBuilder
     private var seedFields: some View {
         Section("어느 자산에 심었나") {
-            TextField("예: 환전소 앱, devkoan 글", text: $tagText)
+            TextField("예: 내 앱, 블로그 글", text: $tagText)
             if !seedTags.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {

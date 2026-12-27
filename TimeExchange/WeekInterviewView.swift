@@ -257,7 +257,7 @@ struct WeekInterviewView: View {
                             Text(slot.label)
                                 .font(.body)
                                 .lineLimit(1)
-                                .minimumScaleFactor(0.8)
+                                .minimumScaleFactor(0.5)
                                 .foregroundStyle(Palette.mute)
                                 .frame(width: labelW, alignment: .trailing)
                             ForEach(0..<7, id: \.self) { col in
@@ -345,26 +345,16 @@ struct WeekInterviewView: View {
         "\(Int(calendar.startOfDay(for: day).timeIntervalSince1970))#\(slot.rawValue)"
     }
 
-    private func paint(_ spot: CellSpot, color: TimeColor) {
+    /// 전표가 붙은 칸은 이 흐름에서 건드리지 않는다. 빠르게 넘기는 중에 전표가 지워지면 안 된다.
+    private func paint(_ spot: CellSpot, color: TimeColor?) {
         guard spot.dayIndex <= throughIndex else { return }
         let day = calendar.startOfDay(for: days[spot.dayIndex])
-        if let existing = lookup[key(day, spot.slot)] {
-            if existing.color == color { return }
-            // 전표가 붙은 칸은 이 흐름에서 건드리지 않는다. 색을 바꾸면 전표가 지워지는데,
-            // 빠르게 넘기는 중에 그런 일이 벌어지면 안 된다.
-            if existing.hasLedger { untouched += 1; return }
-            existing.repaint(to: color)
-        } else {
-            context.insert(TimeCell(day: day, slot: spot.slot, color: color))
+        if !Brush.paint(color, day: day, slot: spot.slot, existing: lookup[key(day, spot.slot)], in: context) {
+            untouched += 1
         }
     }
 
-    private func erase(_ spot: CellSpot) {
-        let day = calendar.startOfDay(for: days[spot.dayIndex])
-        guard let existing = lookup[key(day, spot.slot)] else { return }
-        if existing.hasLedger { untouched += 1; return }
-        context.delete(existing)
-    }
+    private func erase(_ spot: CellSpot) { paint(spot, color: nil) }
 
     // MARK: 마무리
 
