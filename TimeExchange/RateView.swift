@@ -31,6 +31,7 @@ struct RateView: View {
                 guideSection
             }
             .navigationTitle("환율")
+            .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
             .dismissesKeyboardOnTap()
             .toolbar { KeyboardDoneButton() }

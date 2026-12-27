@@ -1,0 +1,3563 @@
+{
+  "sourceLanguage" : "ko",
+  "strings" : {
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        }
+      }
+    },
+    "%@ %@ 칸을 %@에" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@ block for %@"
+          }
+        }
+      }
+    },
+    "%@ · 이번 주" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · This week"
+          }
+        }
+      }
+    },
+    "%@ 물감" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ paint"
+          }
+        }
+      }
+    },
+    "%@ 물감을 들었습니다. 칸을 문질러 칠하세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're holding %@. Drag across blocks to paint."
+          }
+        }
+      }
+    },
+    "%@ 실수령 %@ 중 %lld/%lld일치 %@을 월급 칸 %lld개(%@)로 나눔" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: of %2$@ take-home pay, day %3$lld/%4$lld makes %5$@, spread over %6$lld salary blocks (%7$@)"
+          }
+        }
+      }
+    },
+    "%@ 실수령 %@을 월급 칸 %lld개(%@)로 나눔" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ take-home pay, spread over %3$lld salary blocks (%4$@)"
+          }
+        }
+      }
+    },
+    "%@ 칸당 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %@ per block"
+          }
+        }
+      }
+    },
+    "%@ 칸을 삼" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bought back: %@"
+          }
+        }
+      }
+    },
+    "%@: %lld칸 · 회수 전 (0원이 정상)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: blocks %2$lld · nothing back yet (zero is normal)"
+          }
+        }
+      }
+    },
+    "%@: 전 기간 %lld칸 · 회수 %@ → 칸당 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: blocks in all %2$lld · returned %3$@ → %4$@ per block"
+          }
+        }
+      }
+    },
+    "%@요일 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@"
+          }
+        }
+      }
+    },
+    "%lld/%lld일 · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day %lld/%lld · %@"
+          }
+        }
+      }
+    },
+    "%lld시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hr"
+          }
+        }
+      }
+    },
+    "%lld주째, 아직 아무것도 돌아오지 않았습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weeks since planting: %lld. Nothing has come back yet."
+          }
+        }
+      }
+    },
+    "%lld칸 · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocks: %lld · %@"
+          }
+        }
+      }
+    },
+    "%lld칸은 칠해지지 않았습니다.\n색이 바뀌면 계정과목이 바뀝니다. 노랑의 입금액을 파랑으로 이월하는 것은 회계상 틀리므로, 색을 바꾸면 전표는 함께 지워집니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocks not painted: %lld\nA new color means a new account. Carrying a yellow payment over to blue would be bad bookkeeping, so changing the color erases the slip too."
+          }
+        }
+      }
+    },
+    "1시간에 버는 돈" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned per hour"
+          }
+        }
+      }
+    },
+    "1시간의 값" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Value of 1 hour"
+          }
+        }
+      }
+    },
+    "40시간 매여서 100만원을 받는데 실제로 판 시간이 20시간이면, 판 시간 시급은 5만 원입니다. 밀도가 두 배라는 뜻이고, 그 자체로는 좋은 신호입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say you're tied up for 40 hours and paid $1,000, but only sold 20 of them. Your sold-hour rate is $50. That means your time was twice as dense, which is a good sign in itself."
+          }
+        }
+      }
+    },
+    "recovery.time" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간"
+          }
+        }
+      }
+    },
+    "→" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "→"
+          }
+        }
+      }
+    },
+    "가격이 붙으면 누리는 능력이 죽기 때문입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Because once it has a price, you lose the ability to enjoy it."
+          }
+        }
+      }
+    },
+    "가사 대행이 이 거래입니다. 초록 칸을 지불액으로 지우고, 비워진 칸에 무엇이 들어왔는지를 새 색으로 기록합니다. 색을 고르지 않으면 운영비만 저장됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiring a cleaner is this kind of trade. You pay to clear a green block, then record what filled the space with a new color. If you don't pick a color, only the upkeep is saved."
+          }
+        }
+      }
+    },
+    "가장 최근 주" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latest week"
+          }
+        }
+      }
+    },
+    "간극" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gap"
+          }
+        }
+      }
+    },
+    "값은 매기지 않습니다. 세기만 합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No price is put on it. Only counted."
+          }
+        }
+      }
+    },
+    "개념" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ideas"
+          }
+        }
+      }
+    },
+    "거기서는 돈뿐 아니라 돌아온 시간과 배당 칸도 함께 셉니다. 그리고 아직 아무것도 돌려주지 않은 자산을 이름으로 말해 줍니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It counts time returned and dividend blocks as well as money. It also names the assets that haven't given anything back yet."
+          }
+        }
+      }
+    },
+    "계정과목이 바뀌었는데 전표를 그대로 이월하는 것은 회계상 틀립니다. 노랑의 입금액이 파랑으로 따라가면 그 순간 장부가 거짓말을 시작합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When the account changes, carrying the slip over is bad bookkeeping. If a yellow payment follows a block into blue, the ledger starts to lie."
+          }
+        }
+      }
+    },
+    "관측만 하는 값" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only observed"
+          }
+        }
+      }
+    },
+    "구속 시급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tied-up rate"
+          }
+        }
+      }
+    },
+    "구속 시급 %@/h과 거의 같습니다. 매인 시간을 거의 다 팔고 있습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About the same as your tied-up rate of %@/h. You're selling nearly all the hours you're tied up."
+          }
+        }
+      }
+    },
+    "구속 시급 %@/h보다 %@ 높습니다. 관측이지 판단이 아닙니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ higher than your tied-up rate of %1$@/h. This is an observation, not a verdict."
+          }
+        }
+      }
+    },
+    "구속 시급 %@/h의 %@배입니다. 이 정도 차이는 대개 그 달을 아직 다 칠하지 않았다는 뜻입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your tied-up rate is %1$@/h, and this is %2$@ times that. A gap this big usually means the month isn't fully painted yet."
+          }
+        }
+      }
+    },
+    "그 달에 아직 칠하지 않은 날이 있으면 이 값은 실제보다 높게 나옵니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If some days that month aren't painted yet, this reads higher than it really is."
+          }
+        }
+      }
+    },
+    "그 밖의 돌봄" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other care"
+          }
+        }
+      }
+    },
+    "그 밖의 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything else"
+          }
+        }
+      }
+    },
+    "그 자산에서 수익이 실현됐다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The asset made money"
+          }
+        }
+      }
+    },
+    "그냥 논 시간이면 비워 둡니다. 심은 것이 즐거운 시간으로 돌아온 경우에만 잇습니다. «자산»에서 배당 칸으로 세어집니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave this empty if you were just having fun. Link it only when something you planted came back as a good time. It's counted as a dividend block in «Assets»."
+          }
+        }
+      }
+    },
+    "그래서 «접음»이 회수의 한 종류로 들어가 있습니다. 접은 자산에 들어간 시간은 회수되지 않은 채로 확정됩니다. 이건 벌점이 아니라 정보입니다. 접은 것을 적지 않는 장부는 성공한 것만 기억하고, 그러면 남은 자산의 숫자도 못 믿게 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's why «Closed» is one of the kinds of return. Time put into a closed asset is settled as not returned. It's information, not a penalty. A ledger that leaves out what you closed remembers only successes, and then you can't trust the numbers on the rest either."
+          }
+        }
+      }
+    },
+    "그래서 색이 바뀌면 전표도 함께 지워집니다. 실수로 지우지 않도록, 물감으로 덮을 때는 전표가 붙은 칸을 건너뛰고 손을 뗀 뒤에 물어봅니다. 전표 시트에서 색을 바꿀 때는 저장을 눌러야 실제로 지워지고, 원래 색으로 되돌리면 전표도 돌아옵니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So when the color changes, the slip is erased too. To keep you from losing one by accident, painting skips blocks with slips and asks once you lift your finger. On the slip itself, nothing is erased until you tap Save, and going back to the original color brings the slip back."
+          }
+        }
+      }
+    },
+    "그래서 시간은 예산이 아니라 자본입니다. 예산은 아껴 쓰면 남지만, 자본은 어디에 넣었는지를 묻습니다. 돈 장부가 매출과 자산과 비용을 한 칸에 더하지 않듯, 시간 장부도 나눠야 합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So time is capital, not a budget. A budget is about spending less. Capital asks where you put it. Money ledgers don't add sales, assets and expenses into one box, and a time ledger has to keep them apart too."
+          }
+        }
+      }
+    },
+    "그리고 네 번째가 있습니다. 아무것도 돌아오지 않는 경우입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "And there's a fourth case: nothing comes back."
+          }
+        }
+      }
+    },
+    "그림으로 공유" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share as Image"
+          }
+        }
+      }
+    },
+    "그중 나를 위해 쓴 시간은요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How much of that was for you?"
+          }
+        }
+      }
+    },
+    "금액 칸이 없는 것은 실수가 아니라 원칙입니다. 심은 시간을 매일 평가하면 아직 값이 없는 일을 그만두게 됩니다. 파랑은 오늘 0원인 것이 정상입니다. 수익이 실현된 날에만, 그 태그의 파란 칸 전체로 소급해서 나눠 얹습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The missing amount field is a principle, not a mistake. Judge planted time every day and you'll quit the things that aren't worth anything yet. Blue is supposed to be zero today. Only on the day it pays off is the return spread back over every blue block with that tag."
+          }
+        }
+      }
+    },
+    "기록" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records"
+          }
+        }
+      }
+    },
+    "기록되지 않은 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time not recorded"
+          }
+        }
+      }
+    },
+    "기록을 그만두게 만드는 가장 빠른 길이기 때문입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Because that's the fastest way to make you stop recording."
+          }
+        }
+      }
+    },
+    "기억나는 것만 답하면 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer only what you remember."
+          }
+        }
+      }
+    },
+    "기억나지 않는 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time you don't remember"
+          }
+        }
+      }
+    },
+    "기억이 안 나면 누수고, 판단이 안 서면 미결입니다. 여기에 돈을 붙이는 순간 이 앱은 죄책감 장치가 됩니다. 안개는 개수만 셉니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you can't remember, it leaked. If you can't decide, it's still open. The moment money is attached here, this app becomes a guilt machine. Fog is only counted."
+          }
+        }
+      }
+    },
+    "기타" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        }
+      }
+    },
+    "나를 위한 돌봄" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care for me"
+          }
+        }
+      }
+    },
+    "나를 위한 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time for Me"
+          }
+        }
+      }
+    },
+    "나를 위한 시간은 어떻게 재는가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How time for me is measured"
+          }
+        }
+      }
+    },
+    "나를 위해 썼나요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was this for you?"
+          }
+        }
+      }
+    },
+    "나를 위해 썼는지와 운영비. 그리고 이 칸을 돈으로 사는 거래." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether it was for you, and the upkeep. Also the trade that buys this block back."
+          }
+        }
+      }
+    },
+    "나와 주변을 돌본 시간은요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What about looking after yourself and others?"
+          }
+        }
+      }
+    },
+    "나와 주변이 굴러가게 하는 시간. 밥, 청소, 이동, 병원, 돌봄." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time that keeps you and those around you going. Meals, cleaning, getting around, doctors, caring for others."
+          }
+        }
+      }
+    },
+    "나중을 위해 쓴 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time spent for later"
+          }
+        }
+      }
+    },
+    "내 시급 (노동 환율)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My hourly rate (labor rate)"
+          }
+        }
+      }
+    },
+    "내 시급보다 비싸게 샀습니다. 하루는 길어진 느낌이지만 다른 날에서 빌려온 시간입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bought it for more than your hourly rate. The day feels longer, but the time is borrowed from another day."
+          }
+        }
+      }
+    },
+    "내 시급보다 싸게 샀다 — 시간이 실제로 늘어남" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bought for less than your rate — you really gain time"
+          }
+        }
+      }
+    },
+    "내 시급보다 싸게 샀습니다. 시간이 실제로 늘어납니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You bought it for less than your hourly rate. You really gain time."
+          }
+        }
+      }
+    },
+    "내가 만든 것 덕분에 즐거운 시간이 생겼다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something you made led to a good time"
+          }
+        }
+      }
+    },
+    "내가 만든 것 덕분이라면 그 이름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The thing you made that led to this"
+          }
+        }
+      }
+    },
+    "네" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
+    "네 가지만 묻습니다. 기억나는 것만 답하면 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just four questions. Answer only what you remember."
+          }
+        }
+      }
+    },
+    "노는 것, 쉬는 것, 좋아하는 사람과 있는 것. 한 칸도 없어도 그건 그것대로 읽힙니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playing, resting, being with people you love. Not a single block? That says something too."
+          }
+        }
+      }
+    },
+    "노동 환율 = 월 실수령액(세후) ÷ (월 근무시간 + 월 통근시간)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Labor rate = monthly take-home pay ÷ (monthly work hours + monthly commute hours)"
+          }
+        }
+      }
+    },
+    "노랑 %lld칸" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yellow blocks: %lld"
+          }
+        }
+      }
+    },
+    "노랑은 다섯 색 중 유일하게 돈이 관측되는 색입니다. 칸이 쌓이면 추정 시급이 실측 시급이 됩니다. 태그별로 칸당 단가가 갈리는 순간, 어느 노랑을 줄여야 하는지가 계산 없이 보입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yellow is the only color where money can be observed. As blocks add up, your estimated rate becomes a measured one. Once rates differ by tag, you can see which yellow to cut without doing any math."
+          }
+        }
+      }
+    },
+    "노랑은 유일하게 돈이 관측되는 색입니다. 칸이 쌓이면 추정 시급이 실측 시급이 됩니다. 태그별로 단가가 갈리면 어느 노랑을 줄일지가 거기서 나옵니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yellow is the only color where money can be observed. As blocks add up, your estimated rate becomes a measured one. When rates differ by tag, you can see which yellow to cut."
+          }
+        }
+      }
+    },
+    "놀고 쉬고 좋아한 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time to play, rest and love"
+          }
+        }
+      }
+    },
+    "누렸다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoyed"
+          }
+        }
+      }
+    },
+    "누렸다로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To Enjoyed"
+          }
+        }
+      }
+    },
+    "누린 시간과 심은 시간, 그리고 나를 위한 돌봄을 더합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It adds up enjoyed time, planted time and care for yourself."
+          }
+        }
+      }
+    },
+    "누린 시간이 있었나요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you enjoy any time?"
+          }
+        }
+      }
+    },
+    "누린 시간이 한 칸도 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not a single block of enjoyed time."
+          }
+        }
+      }
+    },
+    "늦오후" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Late PM"
+          }
+        }
+      }
+    },
+    "다 됐습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "다 지나간 주가 두 번 쌓이면 첫 주와 나란히 놓입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once two full weeks have gone by, the first and the latest appear side by side."
+          }
+        }
+      }
+    },
+    "다만 출금 판단에는 쓰지 않습니다. 회사는 판 시간이 아니라 매인 시간 전체에 돈을 주기 때문입니다. 이 값으로 판단하면 모든 출금이 이득으로 보입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "But don't use it to judge withdrawals. Your employer pays for all the hours you're tied up, not just the ones you sold. Judged by this number, every withdrawal looks like a bargain."
+          }
+        }
+      }
+    },
+    "다음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
+    "다음 주" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next week"
+          }
+        }
+      }
+    },
+    "단가가 다른 노랑이 섞여 있습니다. 어느 노랑을 줄일지가 여기서 나옵니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your yellows pay different rates. This is where you see which one to cut."
+          }
+        }
+      }
+    },
+    "닫기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "도구를 만들었더니 같은 일에 시간이 덜 든다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You built a tool and the same work takes less time"
+          }
+        }
+      }
+    },
+    "돈" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Money"
+          }
+        }
+      }
+    },
+    "돈 → 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Money → time"
+          }
+        }
+      }
+    },
+    "돈과 시간과 배당은 단위가 다릅니다. 셋을 하나의 «수익»으로 합치면 그 순간 올릴 대상이 생기고, 자산을 만드는 이유가 숫자가 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Money, time and dividends come in different units. Merge the three into one «return» and you have something to raise, and the number becomes the reason you build things."
+          }
+        }
+      }
+    },
+    "돈으로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As money"
+          }
+        }
+      }
+    },
+    "돈으로는 아직 0원입니다. 시간과 배당으로 먼저 돌아오는 자산도 있습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No money yet. Some assets return time and dividends first."
+          }
+        }
+      }
+    },
+    "돈은 붙이지 않습니다. 개수만 셉니다. 지나간 %lld칸 중 %lld칸." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No money attached, only counted. Of %1$lld blocks gone by, %2$lld are fog."
+          }
+        }
+      }
+    },
+    "돈을 받고 내준 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time given up for money"
+          }
+        }
+      }
+    },
+    "돌려받은 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time you got back"
+          }
+        }
+      }
+    },
+    "돌본 시간 아님" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not care time"
+          }
+        }
+      }
+    },
+    "돌본 시간 중 운동은 언제나 나를 위한 시간입니다. 잠이나 밥은 다릅니다. 같은 잠이라도 나를 위해 잤는지는 본인만 압니다. 그래서 앱이 짐작하지 않고, 나를 위해 썼다고 직접 고른 칸만 셉니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercise always counts as time for you. Sleep and meals are different. Only you know whether you slept for yourself. So the app doesn't guess, and counts only the blocks you chose."
+          }
+        }
+      }
+    },
+    "돌봤다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tended"
+          }
+        }
+      }
+    },
+    "돌아오기 시작했습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It has started to come back."
+          }
+        }
+      }
+    },
+    "돌아온 것도 합산하지 않습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What comes back isn't added up either"
+          }
+        }
+      }
+    },
+    "돌아온 시간 (h)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time returned (h)"
+          }
+        }
+      }
+    },
+    "되돌릴 수 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This can't be undone."
+          }
+        }
+      }
+    },
+    "뒤로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
+    "뒤로 가서 기억나는 것 하나만 칠해도 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go back and paint just one thing you remember."
+          }
+        }
+      }
+    },
+    "마지막으로 심은 지 %lld주. 심는 것도 멈춰 있습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last planted %lld weeks ago. The planting has stopped too."
+          }
+        }
+      }
+    },
+    "마치기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish"
+          }
+        }
+      }
+    },
+    "많고 적음에 정답은 없습니다. 여기가 출발점입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There's no right amount. This is where you start."
+          }
+        }
+      }
+    },
+    "몇 퍼센트가 좋은지는 말하지 않습니다. 재는 것까지가 이 앱의 일입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We don't say what percentage is good. This app's job ends at measuring."
+          }
+        }
+      }
+    },
+    "모든 기록 삭제" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete All Records"
+          }
+        }
+      }
+    },
+    "목표를 정해 주지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It doesn't set goals for you."
+          }
+        }
+      }
+    },
+    "무엇에 심었나요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What did you plant in?"
+          }
+        }
+      }
+    },
+    "무엇을 줄이고 무엇을 늘릴지는 숫자가 아니라 당신이 정합니다. 앱은 재료만 놓습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You decide what to cut and what to grow, not the numbers. The app only lays out the material."
+          }
+        }
+      }
+    },
+    "무엇을 칠하나" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What to paint"
+          }
+        }
+      }
+    },
+    "무엇을 팔았나" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What did you sell?"
+          }
+        }
+      }
+    },
+    "무태그" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tag"
+          }
+        }
+      }
+    },
+    "문질러 칠하세요. 기억나지 않으면 그냥 넘어가면 됩니다. 안 칠한 칸은 안개로 남습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag to paint. If you don't remember, just move on. Unpainted blocks stay fog."
+          }
+        }
+      }
+    },
+    "바쁠수록 노랑이 늘어납니다. 노랑이 많은 주가 좋은 주는 아닙니다. 노랑은 자본을 현금으로 바꾼 기록일 뿐입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The busier you are, the more yellow there is. A week full of yellow isn't a good week. Yellow only shows capital turned into cash."
+          }
+        }
+      }
+    },
+    "밤" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night"
+          }
+        }
+      }
+    },
+    "밥, 청소, 이동, 병원, 돌봄. 제일 기억이 안 나는 색이니 기억나는 것만." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meals, cleaning, getting around, doctors, caring for others. It's the hardest color to recall, so just what you remember."
+          }
+        }
+      }
+    },
+    "배당 없는 투자만 한 주입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A week of investing with no dividend."
+          }
+        }
+      }
+    },
+    "배당 칸은 세기만 하고 값을 매기지 않습니다. 내가 만든 것 덕분에 즐거웠던 시간에 가격을 붙이면, 빨강에 가격을 붙이지 않는 이유가 그대로 무너집니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dividend blocks are counted but never priced. Put a price on good times that came from something you made, and the reason for not pricing red falls apart."
+          }
+        }
+      }
+    },
+    "배당에 값을 매기지 않는 이유는 빨강에 값을 매기지 않는 이유와 같습니다. 내가 만든 것 덕분에 즐거웠던 시간에 가격을 붙이는 순간, 그 즐거움은 자산의 실적이 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dividends aren't priced for the same reason red isn't. Once you put a price on a good time that came from something you made, that joy turns into the asset's performance."
+          }
+        }
+      }
+    },
+    "배당으로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As dividend"
+          }
+        }
+      }
+    },
+    "배당의 원가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cost of the dividend"
+          }
+        }
+      }
+    },
+    "번 ÷ 산" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned ÷ bought"
+          }
+        }
+      }
+    },
+    "번 ÷ 산 < 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned ÷ bought < 1"
+          }
+        }
+      }
+    },
+    "번 ÷ 산 < 1 : 다른 날에서 빌려옴" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned ÷ bought < 1 : borrowed from another day"
+          }
+        }
+      }
+    },
+    "번 ÷ 산 = 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned ÷ bought = 1"
+          }
+        }
+      }
+    },
+    "번 ÷ 산 = 1 : 시간이 이동만 함" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned ÷ bought = 1 : time only moves"
+          }
+        }
+      }
+    },
+    "번 ÷ 산 > 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned ÷ bought > 1"
+          }
+        }
+      }
+    },
+    "번 ÷ 산 > 1 : 시간이 실제로 늘어남" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned ÷ bought > 1 : you really gain time"
+          }
+        }
+      }
+    },
+    "번 시급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned at"
+          }
+        }
+      }
+    },
+    "번÷산 %@ · 순증 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earned÷bought %@ · net %@"
+          }
+        }
+      }
+    },
+    "분모에 통근을 넣는 것이 핵심입니다. 급여에 잡히지 않지만 회사 때문에 쓰는 시간이므로 판 시간이 맞습니다. 통근을 빼면 시급이 20% 가까이 부풀려집니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counting the commute is the key. It isn't on your payslip, but you spend it because of work, so it's sold time. Leave it out and your rate can be inflated by close to 20%."
+          }
+        }
+      }
+    },
+    "비싸게 샀다 — 다른 날에서 빌려옴" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bought for more — borrowed from another day"
+          }
+        }
+      }
+    },
+    "빨강 %lld칸 · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red blocks: %lld · %@"
+          }
+        }
+      }
+    },
+    "빨강 %lld칸, 배당 원가 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red blocks: %lld, dividend cost %@"
+          }
+        }
+      }
+    },
+    "빨강 0칸" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red blocks: 0"
+          }
+        }
+      }
+    },
+    "빨강 칸에 그 자산 이름을 잇는다. 세기만 한다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link the asset's name to a red block. It's only counted"
+          }
+        }
+      }
+    },
+    "빨강에는 원가만 붙입니다. 이 시간의 가치는 계산하지 않습니다. 가격이 붙는 순간 누리는 능력이 죽습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red only records cost. This app doesn't calculate what the time was worth. Put a price on it and you lose the ability to enjoy it."
+          }
+        }
+      }
+    },
+    "빨강에는 원가만 붙입니다. 이 시간이 얼마짜리인지 계산하지 않습니다. 가격이 붙는 순간 누리는 능력이 죽기 때문입니다. 빨강은 투자의 목적이지 비용이 아닙니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red only records cost. It never works out what the time was worth, because once it has a price you lose the ability to enjoy it. Red is the point of investing, not an expense."
+          }
+        }
+      }
+    },
+    "빨강의 가치를 계산하지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It doesn't calculate what red is worth."
+          }
+        }
+      }
+    },
+    "빨강이 한 칸도 없는 주가 이어지면, 배당 없는 투자만 하고 있는 것입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If weeks go by without a single red block, you're investing without ever taking a dividend."
+          }
+        }
+      }
+    },
+    "사는 이유에 해당하는 시간. 노는 것, 쉬는 것, 좋아하는 사람과 있는 것." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time that's the reason you live. Playing, resting, being with people you love."
+          }
+        }
+      }
+    },
+    "삭제" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "산 시급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bought at"
+          }
+        }
+      }
+    },
+    "새벽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dawn"
+          }
+        }
+      }
+    },
+    "색마다 붙은 돈은 합산하지 않습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The money on each color is never added up"
+          }
+        }
+      }
+    },
+    "색을 바꾸면 이 칸에 붙어 있던 전표는 지워집니다. 계정과목이 바뀌었는데 전표를 이월하는 것은 회계상 틀리기 때문입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changing the color erases the slip on this block. The account has changed, so carrying the slip over would be bad bookkeeping."
+          }
+        }
+      }
+    },
+    "색을 바꾸면 전표가 지워진다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changing the color erases the slip"
+          }
+        }
+      }
+    },
+    "색이 뜻하는 것" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the colors mean"
+          }
+        }
+      }
+    },
+    "색칠판에서 칸을 파랑으로 칠하고 «어느 자산에 심었나»에 이름을 붙이면 여기 한 장이 생깁니다. 그 다음부터는 넣은 것이 무엇으로 돌아왔는지를 이 화면이 대신 기억합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paint a block blue on the board and name the asset you planted in, and a card appears here. From then on, this screen remembers what came back from what you put in."
+          }
+        }
+      }
+    },
+    "생활을 돌본 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time spent keeping life going"
+          }
+        }
+      }
+    },
+    "설정" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "설정 열기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "세금·4대보험을 뗀 뒤 실제로 통장에 꽂히는 금액을 넣으세요. 세전 연봉으로 넣으면 시급이 30~40% 부풀려집니다. 통근은 급여에 안 잡히지만 회사 때문에 쓰는 시간이므로 판 시간에 포함합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter what actually lands in your account after tax and deductions. Using gross pay would inflate your hourly rate by a lot. Commuting isn't on your payslip, but you spend that time because of work, so it counts as sold time."
+          }
+        }
+      }
+    },
+    "수익이 실현되면 «자산»의 회수 기록에서 이 태그의 파란 칸 전체로 소급 배분됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When it pays off, record the return in «Assets» and it's spread back over every blue block with this tag."
+          }
+        }
+      }
+    },
+    "순증" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Net gain"
+          }
+        }
+      }
+    },
+    "순증 = 돌려받은 시간 − 그 돈을 벌려고 쓴 시간. 이 계산에는 노동 환율만 씁니다. 자산 환율은 성격이 달라 섞지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Net gain = time you got back − time spent earning that money. Only the labor rate is used here. The asset rate is a different kind of number, so the two aren't mixed."
+          }
+        }
+      }
+    },
+    "시각" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        }
+      }
+    },
+    "시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hr"
+          }
+        }
+      }
+    },
+    "시간 → 돈" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time → money"
+          }
+        }
+      }
+    },
+    "시간당 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ per hour"
+          }
+        }
+      }
+    },
+    "시간에 붙은 돈까지 보고 싶을 때 쓰는 곳입니다. 쓰지 않아도 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For when you also want to see the money attached to your time. You don't have to use it."
+          }
+        }
+      }
+    },
+    "시간으로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As time"
+          }
+        }
+      }
+    },
+    "시간은 같은 단위라 길이를 잴 수 있습니다. 하지만 거기 붙은 돈은 수익, 회수, 원가, 운영비로 뜻이 다릅니다. 하나의 점수로 합치는 순간 올릴 대상이 생기고, 사람은 점수를 올리려고 삶을 바꿉니다. 재무제표가 매출과 자산과 비용을 한 칸에 더하지 않는 것과 같은 이유로, 돈은 나란히만 둡니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hours are all the same unit, so time can be measured. But the money attached to it means different things: income, returns, cost and upkeep. Merge them into one score and you have something to raise, and people change their lives to raise a score. Financial statements don't add sales, assets and expenses into one box, and for the same reason the money here only sits side by side."
+          }
+        }
+      }
+    },
+    "시간을 내주고 돈을 받은 시간. 출근, 외주, 강의, 멘토링." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time you gave up for money. Your job, freelance work, teaching, mentoring."
+          }
+        }
+      }
+    },
+    "시간을 내주고 돈을 받은 시간입니다. 출근, 외주, 강의, 멘토링." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time you gave up for money. Your job, freelance work, teaching, mentoring."
+          }
+        }
+      }
+    },
+    "시간을 어딘가에 넣었으면 무언가로 나와야 합니다. 그 말은 맞습니다. 다만 나오는 형태가 하나가 아닙니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you put time into something, something should come out. That's true. But it doesn't come out in just one form."
+          }
+        }
+      }
+    },
+    "시간의 색" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colors of Time"
+          }
+        }
+      }
+    },
+    "시간의 장부" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Time Ledger"
+          }
+        }
+      }
+    },
+    "시간이 이동만 함" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time only moves"
+          }
+        }
+      }
+    },
+    "시급을 손으로 찍으면 사람은 자기 시간을 후하게 잡습니다. 그러면 모든 출금이 이득으로 보이는 자기합리화 도구가 됩니다. 그래서 월급에서 도출합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask people to name their own hourly rate and they aim high. Then every withdrawal looks like a bargain, and the app becomes a way to justify spending. So the rate comes from your salary."
+          }
+        }
+      }
+    },
+    "시작하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Started"
+          }
+        }
+      }
+    },
+    "실패가 아니라 정보입니다. 접은 자산이 있어야 남은 자산의 숫자가 정직해집니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's information, not failure. Closed assets keep the numbers on the rest honest."
+          }
+        }
+      }
+    },
+    "실현 수익" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Realized income"
+          }
+        }
+      }
+    },
+    "심었다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planted"
+          }
+        }
+      }
+    },
+    "심었다로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To Planted"
+          }
+        }
+      }
+    },
+    "심은 것은 «자산»에서 본다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what you planted in «Assets»"
+          }
+        }
+      }
+    },
+    "심은 시간 %lld칸 · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocks planted: %lld · %@"
+          }
+        }
+      }
+    },
+    "심은 시간당 %@. 구속 시급 %@의 %@배입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ per planted hour. That's %3$@ times your tied-up rate of %2$@."
+          }
+        }
+      }
+    },
+    "심은 시간은 무엇으로 돌아오는가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What planted time comes back as"
+          }
+        }
+      }
+    },
+    "심은 지 %lld주" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planted %lld wk ago"
+          }
+        }
+      }
+    },
+    "쓴 돈만. 이 시간의 가치는 적지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only what you spent. What the time was worth isn't recorded."
+          }
+        }
+      }
+    },
+    "아니요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
+          }
+        }
+      }
+    },
+    "아무것도 칠하지 않은 칸이 안개입니다. 기억이 안 나거나, 무슨 색인지 판단이 안 서는 시간입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Any block you haven't painted is fog. It's time you can't remember, or can't decide on a color for."
+          }
+        }
+      }
+    },
+    "아이폰 설정에서 알림을 허용하면 물어볼 수 있습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow notifications in Settings so we can ask you."
+          }
+        }
+      }
+    },
+    "아직 견줄 주가 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No weeks to compare yet."
+          }
+        }
+      }
+    },
+    "아직 심은 것이 없습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing planted yet"
+          }
+        }
+      }
+    },
+    "아직 이르다고 볼 수 있습니다. 다만 무엇이 돌아와야 하는지는 지금 정해 두는 편이 낫습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Still a little early. But now is a good time to decide what should come back."
+          }
+        }
+      }
+    },
+    "아직 전표가 없습니다. 칸을 눌러 입금액을 붙이거나 월급 칸으로 표시하면 단가가 계산됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No slips yet. Tap a block and add what you were paid, or mark it as salary, to see your rate."
+          }
+        }
+      }
+    },
+    "아직 칠한 시간이 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing painted yet."
+          }
+        }
+      }
+    },
+    "아직 파는 것보다 못합니다. 자산은 계속 회수되므로 지금 접을 이유는 되지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Still less than selling the time. But assets keep returning, so that's no reason to close it now."
+          }
+        }
+      }
+    },
+    "아침" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morning"
+          }
+        }
+      }
+    },
+    "안개" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fog"
+          }
+        }
+      }
+    },
+    "안개 %lld칸" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fog blocks: %lld"
+          }
+        }
+      }
+    },
+    "안개가 늘었다는 것은 더 칠하라는 뜻이 아닙니다. 그 시간에 무슨 일이 있었는지 물어보라는 신호입니다. 판단이 안 서면 안개로 두는 편이 아무 색이나 칠하는 것보다 정확합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More fog doesn't mean you should paint more. It's a sign to ask what happened in that time. If you can't decide, leaving it as fog is more accurate than painting it any color."
+          }
+        }
+      }
+    },
+    "안개가 많은 주는 실제보다 적게 보입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weeks with a lot of fog look smaller than they really were."
+          }
+        }
+      }
+    },
+    "안개에 금액을 붙이지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It doesn't put money on fog."
+          }
+        }
+      }
+    },
+    "안개에 돈을 붙이는 순간 이 앱은 죄책감 장치가 됩니다. \"이 두 시간에 얼마를 날렸다\"는 문장은 아무것도 고치지 못하면서 기록을 그만두게 만듭니다. 그래서 안개는 개수만 셉니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The moment money is attached to fog, this app becomes a guilt machine. \"You wasted this much in these two hours\" fixes nothing and only makes you stop recording. So fog is only counted."
+          }
+        }
+      }
+    },
+    "안개에는 전표를 붙이지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fog doesn't take a slip."
+          }
+        }
+      }
+    },
+    "알림" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminder"
+          }
+        }
+      }
+    },
+    "알림이 꺼져 있습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are off"
+          }
+        }
+      }
+    },
+    "앞으로 안 써도 되는 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time you no longer have to spend"
+          }
+        }
+      }
+    },
+    "앞으로 안 써도 되는 시간을 적는다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record the time you no longer have to spend"
+          }
+        }
+      }
+    },
+    "어느 자산에 심었나" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which asset did you plant in?"
+          }
+        }
+      }
+    },
+    "어느 자산에서 나왔나 (선택)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which asset did it come from? (optional)"
+          }
+        }
+      }
+    },
+    "없습니다. 안개에는 금액도 태그도 붙일 수 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing. Fog can't take an amount or a tag."
+          }
+        }
+      }
+    },
+    "없으면 비움" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave empty if none"
+          }
+        }
+      }
+    },
+    "여기서 중요한 것은, 출근한 여덟 시간을 모두 노랑으로 칠할 이유가 없다는 점입니다. 회사에서 배운 시간은 파랑이고, 회의와 잡무는 초록이고, 기억나지 않는 시간은 안개입니다. 노랑이 줄면 남은 노랑의 칸당 단가는 올라갑니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What matters is that you don't have to paint all eight hours at work yellow. Time spent learning is blue, meetings and chores are green, and time you can't recall is fog. With less yellow, each yellow block left is worth more."
+          }
+        }
+      }
+    },
+    "연 기대수익률" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expected annual return"
+          }
+        }
+      }
+    },
+    "예: 120000" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. 120"
+          }
+        }
+      }
+    },
+    "예: 멘토링, 외주, 강의" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. mentoring, freelance, teaching"
+          }
+        }
+      }
+    },
+    "예: 환전소 앱, devkoan 글" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. my app, my blog"
+          }
+        }
+      }
+    },
+    "예외가 하나 있습니다. 한 시간을 더 팔면 돈이 더 들어오는 사람 — 프리랜서나 시간당 계약 — 에게는 판 시간 시급이 진짜 판단 기준입니다. 월급쟁이는 한 시간 더 앉아 있어도 추가 수입이 0이므로 그렇지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There's one exception. If selling another hour brings in more money, as with freelance or hourly work, the sold-hour rate is the right one to judge by. On a salary, sitting there another hour earns nothing extra, so it isn't."
+          }
+        }
+      }
+    },
+    "오늘은 0원이지만 나중에 값이 될 수 있는 시간. 글, 코드, 배움, 관계." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time worth nothing today that may be worth something later. Writing, code, learning, relationships."
+          }
+        }
+      }
+    },
+    "오늘은 0원이지만 나중에 값이 될 수 있는 시간입니다. 글, 코드, 배움, 관계." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time worth nothing today that may be worth something later. Writing, code, learning, relationships."
+          }
+        }
+      }
+    },
+    "오전" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mid-AM"
+          }
+        }
+      }
+    },
+    "오후" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mid-PM"
+          }
+        }
+      }
+    },
+    "올해는 나를 위해." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This year, for me."
+          }
+        }
+      }
+    },
+    "완료" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "왜 이렇게 생겼나" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why it works this way"
+          }
+        }
+      }
+    },
+    "왜 합산하지 않는가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why nothing is added up"
+          }
+        }
+      }
+    },
+    "요일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day"
+          }
+        }
+      }
+    },
+    "운동" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercise"
+          }
+        }
+      }
+    },
+    "운동은 언제나 나를 위한 시간이니 고르세요. 잠이나 밥은 나를 위해 썼다고 느꼈을 때만 고르면 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercise always counts as time for you, so mark it. Mark sleep or meals only if they felt like they were for you."
+          }
+        }
+      }
+    },
+    "운동은 언제나 나를 위한 시간입니다. 잠이나 밥은 나를 위해 썼다고 느꼈을 때만 «네»를 고르세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercise always counts as time for you. For sleep or meals, choose «Yes» only if it felt like it was for you."
+          }
+        }
+      }
+    },
+    "운영비" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upkeep"
+          }
+        }
+      }
+    },
+    "운영비 / 출금" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upkeep / withdrawal"
+          }
+        }
+      }
+    },
+    "월 구속시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly tied-up hours"
+          }
+        }
+      }
+    },
+    "월 근무시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly work hours"
+          }
+        }
+      }
+    },
+    "월 근무일수" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workdays per month"
+          }
+        }
+      }
+    },
+    "월 실수령액 (세후)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take-home pay"
+          }
+        }
+      }
+    },
+    "월 통근시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly commute hours"
+          }
+        }
+      }
+    },
+    "월급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salary"
+          }
+        }
+      }
+    },
+    "월급 %lld칸 · 칸당 %@ · 시간당 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salary blocks: %lld · %@ per block · %@ per hour"
+          }
+        }
+      }
+    },
+    "월급 ÷ (근무 + 통근) 전체" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salary ÷ all hours (work + commute)"
+          }
+        }
+      }
+    },
+    "월급 ÷ 실제로 노랑으로 칠한 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salary ÷ hours actually painted yellow"
+          }
+        }
+      }
+    },
+    "월급은 칸마다 입금되지 않습니다. 그래서 여기에도 금액 칸이 없습니다. 그 달의 실수령액을 그 달의 월급 칸 전체로 나눕니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A salary isn't paid block by block, so there's no amount to enter here. Your take-home pay for the month is spread across all of that month's salary blocks."
+          }
+        }
+      }
+    },
+    "월급은 칸마다 입금되지 않습니다. 그래서 월급 칸에는 금액을 적지 않고, 그 달의 실수령액을 그 달의 월급 칸 전체로 나눕니다. 파랑의 회수와 같은 구조입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A salary isn't paid block by block. So salary blocks take no amount, and your take-home pay for the month is spread across all of that month's salary blocks. It works the same way as returns on blue."
+          }
+        }
+      }
+    },
+    "이 시간에 쓴 돈" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spent on this time"
+          }
+        }
+      }
+    },
+    "이 시간의 가치는 계산하지 않습니다. 원가만 압니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What this time was worth isn't calculated. Only the cost is known."
+          }
+        }
+      }
+    },
+    "이 앱에서 그 구분은 색입니다. 색은 예쁘라고 있는 게 아니라 계정과목입니다. 색이 정해지면 그 칸에 무엇을 적을 수 있는지가 따라 정해집니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In this app, color does that. Colors aren't decoration. Each one is an account, and it decides what you can write on a block."
+          }
+        }
+      }
+    },
+    "이 앱이 하지 않는 것" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What this app doesn't do"
+          }
+        }
+      }
+    },
+    "이 자산 덕분에 앞으로 쓸 시간이 줄었다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This asset means you'll spend less time from now on"
+          }
+        }
+      }
+    },
+    "이 자산에서 돈이 들어왔다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This asset brought in money"
+          }
+        }
+      }
+    },
+    "이 주는 아직 비어 있습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This week is still empty."
+          }
+        }
+      }
+    },
+    "이 주에는 칠한 칸이 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is painted this week."
+          }
+        }
+      }
+    },
+    "이 출금의 환율" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rate for this withdrawal"
+          }
+        }
+      }
+    },
+    "이 칸은 월급에서 나옵니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This block is paid by my salary"
+          }
+        }
+      }
+    },
+    "이 칸을 돈으로 사서 다른 색으로 바꾸기 · 출금" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buy back this block and change its color · Withdrawal"
+          }
+        }
+      }
+    },
+    "이 칸의 입금액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paid for this block"
+          }
+        }
+      }
+    },
+    "이 화면이 확실하게 말하는 것은 하나뿐입니다. 무엇이 아직 아무것도 돌려주지 않았는가." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This screen says only one thing for certain: what hasn't given anything back yet."
+          }
+        }
+      }
+    },
+    "이 환율이 쓰이는 곳" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where this rate is used"
+          }
+        }
+      }
+    },
+    "이릅니다. 파랑은 원래 늦게 돌아옵니다. 지금 평가할 것이 없는 것이 정상입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's early. Blue always comes back late. Having nothing to judge yet is normal."
+          }
+        }
+      }
+    },
+    "이만큼이 나를 위한 시간이었습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the time that was for you."
+          }
+        }
+      }
+    },
+    "이번 달 월급 칸" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salary blocks this month"
+          }
+        }
+      }
+    },
+    "이번 달에 아직 칠하지 않은 날이 있으면 이 값은 실제보다 높게 나옵니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If some days this month aren't painted yet, this reads higher than it really is."
+          }
+        }
+      }
+    },
+    "이번 주" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Week"
+          }
+        }
+      }
+    },
+    "이번 주, 나를 위한 시간은 몇 시간이었나요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How many hours were for you this week?"
+          }
+        }
+      }
+    },
+    "이번 주에 심음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planted this week"
+          }
+        }
+      }
+    },
+    "이전 주" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous week"
+          }
+        }
+      }
+    },
+    "일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "days"
+          }
+        }
+      }
+    },
+    "일일 평가 없음. 회수가 실현될 때만 소급합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No daily valuation. It's counted back only when something returns."
+          }
+        }
+      }
+    },
+    "일주일에 한 번 물어보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask me once a week"
+          }
+        }
+      }
+    },
+    "입금" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deposit"
+          }
+        }
+      }
+    },
+    "입금액과 무엇을 팔았는지. 월급이면 금액 대신 «월급» 표시만 켭니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you were paid and what you sold. For a salary, just turn on the salary switch instead."
+          }
+        }
+      }
+    },
+    "자산" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assets"
+          }
+        }
+      }
+    },
+    "자산 × 수익률을 1년 8,760시간으로 나눈 값입니다. 근무시간이 아니라 달력 시간으로 나누는 이유는 자산이 자는 동안에도 일하기 때문입니다. 이 값은 참고 지표일 뿐, 출금 순증 계산에는 노동 환율만 씁니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assets × return, divided by the 8,760 hours in a year. It uses calendar hours, not work hours, because assets work while you sleep. This is only a reference. Net gain on withdrawals uses the labor rate alone."
+          }
+        }
+      }
+    },
+    "자산 환율 (돈이 버는 시급)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asset rate (what your money earns per hour)"
+          }
+        }
+      }
+    },
+    "자산에 심은 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time planted in assets"
+          }
+        }
+      }
+    },
+    "저녁" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evening"
+          }
+        }
+      }
+    },
+    "저장" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "전부 삭제" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Everything"
+          }
+        }
+      }
+    },
+    "전제" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The premise"
+          }
+        }
+      }
+    },
+    "전표" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slip"
+          }
+        }
+      }
+    },
+    "전표 %lld칸에 %@ · 칸당 실측 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slips: %lld, total %@ · %@ per block"
+          }
+        }
+      }
+    },
+    "전표 지우고 칠하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase slips and paint"
+          }
+        }
+      }
+    },
+    "전표. 칸을 누르면 전표가 열립니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slip. Tap a block to open its slip"
+          }
+        }
+      }
+    },
+    "전표가 붙어 있던 %lld칸은 그대로 두었습니다. 색을 바꾸려면 색칠판에서 하세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocks with slips left as they were: %lld. To change their color, use the board."
+          }
+        }
+      }
+    },
+    "전표가 붙은 칸입니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These blocks have slips"
+          }
+        }
+      }
+    },
+    "전표에 적는 것" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What goes on the slip"
+          }
+        }
+      }
+    },
+    "점수를 매기지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It doesn't give you a score."
+          }
+        }
+      }
+    },
+    "점심" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lunch"
+          }
+        }
+      }
+    },
+    "점이 찍힌 칸에는 전표가 붙어 있습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A dot means the block has a slip."
+          }
+        }
+      }
+    },
+    "접기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "접었습니다. 심은 %@는 회수되지 않았습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Closed. The %@ you planted did not come back."
+          }
+        }
+      }
+    },
+    "접을지, 더 심을지 정할 때입니다. 결정을 미루는 것도 이 자산에 시간을 쓰는 일입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time to decide whether to close it or plant more. Putting off the decision also spends time on this asset."
+          }
+        }
+      }
+    },
+    "접음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Closed"
+          }
+        }
+      }
+    },
+    "주간 읽기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekly Reading"
+          }
+        }
+      }
+    },
+    "주간 읽기는 다섯 줄이고 총점이 없습니다. 시간은 같은 단위라 길이를 잴 수 있지만, 거기 붙은 돈은 수익, 회수, 원가, 운영비로 뜻이 다릅니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Weekly Reading has five lines and no total. Hours are all the same unit, so time can be measured, but the money attached to it means different things: income, returns, cost and upkeep."
+          }
+        }
+      }
+    },
+    "주당 근무시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Work hours per week"
+          }
+        }
+      }
+    },
+    "주마다 나를 위한 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time for me, week by week"
+          }
+        }
+      }
+    },
+    "주말 낮" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekend daytime"
+          }
+        }
+      }
+    },
+    "주말 저녁" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekend evenings"
+          }
+        }
+      }
+    },
+    "지금까지의 급여" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay so far"
+          }
+        }
+      }
+    },
+    "지금은 일주일에\n몇 시간인가요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How many hours\na week is it now?"
+          }
+        }
+      }
+    },
+    "지나간 %@ 중 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ of the %1$@ gone by"
+          }
+        }
+      }
+    },
+    "지나간 %@ 중 적어도 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At least %2$@ of the %1$@ gone by"
+          }
+        }
+      }
+    },
+    "지불액 (예: 45000)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount paid (e.g. 45)"
+          }
+        }
+      }
+    },
+    "첫 주" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First week"
+          }
+        }
+      }
+    },
+    "초록 %lld칸" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green blocks: %lld"
+          }
+        }
+      }
+    },
+    "초록 %lld칸 · 운영비 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green blocks: %lld · upkeep %@"
+          }
+        }
+      }
+    },
+    "초록 칸을 누르면 표시됩니다. 고르지 않은 칸은 그 밖의 돌봄으로 남습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a green block to mark it. Blocks you don't choose stay as other care."
+          }
+        }
+      }
+    },
+    "초록 칸을 돈으로 사서 다른 색으로 바꿀 때, 그 거래의 순증을 이 노동 환율로 계산합니다. 색칠판의 나머지 색에는 이 숫자가 닿지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you buy back a green block with money and turn it into another color, the net gain is worked out with this labor rate. It doesn't touch any other color on the board."
+          }
+        }
+      }
+    },
+    "초록은 유일하게 돈으로 되살 수 있는 색입니다. 가사 대행과 택시가 그 거래입니다. 지불액을 넣고 무엇으로 바꿀지 고르면, 칸이 실제로 새 색이 되고 출금 기록이 하나 생깁니다. 여기서 색칠판과 환전소가 이어집니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green is the only color you can buy back with money. A cleaner or a taxi is that trade. Enter what you paid and choose what it becomes, and the block really changes color and a withdrawal is recorded. This is where the board meets the exchange."
+          }
+        }
+      }
+    },
+    "초록을 모두 돈으로 사서 없애는 것이 목표가 아닙니다. 번 시급보다 비싸게 사면 다른 날에서 빌려온 것입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The goal isn't to buy away all the green. Pay more than you earn per hour and you've borrowed from another day."
+          }
+        }
+      }
+    },
+    "총 자산" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total assets"
+          }
+        }
+      }
+    },
+    "출근 시간을 전부 노랑으로 칠할 필요는 없다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not every hour at work has to be yellow"
+          }
+        }
+      }
+    },
+    "출근한 시간을 전부 노랑으로 칠하지 않으면 이 값은 올라갑니다. 판 시간의 밀도가 높다는 뜻이며, 그 자체로는 좋은 신호입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This goes up when you don't paint every hour at work yellow. It means the time you sold was dense, which is a good sign in itself."
+          }
+        }
+      }
+    },
+    "출근한 시간을 전부 노랑으로 칠할 필요는 없습니다. 회사에서 배운 시간은 파랑, 회의와 잡무는 초록, 기억나지 않는 시간은 안개입니다. 노랑이 줄면 칸당 단가는 올라갑니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You don't have to paint every hour at work yellow. Time spent learning is blue, meetings and chores are green, and time you can't recall is fog. With less yellow, each yellow block is worth more."
+          }
+        }
+      }
+    },
+    "출근해서 판 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time sold at work"
+          }
+        }
+      }
+    },
+    "출금" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdrawal"
+          }
+        }
+      }
+    },
+    "출금 기록만 삭제" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Withdrawals Only"
+          }
+        }
+      }
+    },
+    "출금 기록을 모두 삭제할까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete all withdrawals?"
+          }
+        }
+      }
+    },
+    "출금 판단에 쓰는 값" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used to judge withdrawals"
+          }
+        }
+      }
+    },
+    "출금 판단에는 여전히 구속 시급을 씁니다. 밀도가 올라간 것이지 한 시간을 되사는 값이 싸진 것은 아닙니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdrawals are still judged by your tied-up rate. Your time got denser, but buying back an hour didn't get cheaper."
+          }
+        }
+      }
+    },
+    "취소" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "칠한 칸, 전표, 회수 기록까지 전부 삭제할까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete every painted block, slip and return?"
+          }
+        }
+      }
+    },
+    "칸마다 길이가 달라서 칸 수가 아니라 시간으로 잽니다. 비율은 칠한 시간이 아니라 지나간 시간 전체로 나눕니다. 안개 속에도 나를 위한 시간이 있었을 수 있으니, 안개가 있으면 «적어도»라고 말합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocks differ in length, so time is measured in hours, not blocks. The share is taken from all the time gone by, not just what you painted. There may have been time for you inside the fog, so when there's fog we say «at least»."
+          }
+        }
+      }
+    },
+    "칸을 누르면 전표가 열립니다. 아래에서 물감을 집으면 문질러 칠할 수 있습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a block to open its slip. Pick up a color below to paint by dragging."
+          }
+        }
+      }
+    },
+    "태그만. 금액 칸이 아예 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only a tag. There's no amount field at all."
+          }
+        }
+      }
+    },
+    "통근을 빼고 계산하면 %@/h로 %@ 부풀려집니다. 환율이 높을수록 모든 출금이 이득처럼 보이므로 낮게 잡는 편이 안전합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without the commute it would be %@/h, inflated by %@. The higher the rate, the more every withdrawal looks like a bargain, so it's safer to aim low."
+          }
+        }
+      }
+    },
+    "파랑 %lld칸" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue blocks: %lld"
+          }
+        }
+      }
+    },
+    "파랑은 오늘 0원이 정상입니다. 금액 칸이 없는 것은 실수가 아니라 원칙입니다. 심은 시간을 매일 평가하면 아직 값이 없는 일을 그만두게 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue is supposed to be zero today. The missing amount field is a principle, not a mistake. Judge planted time every day and you'll quit the things that aren't worth anything yet."
+          }
+        }
+      }
+    },
+    "파랑은 자기기만이 가장 쉬운 색입니다. 어느 자산에 심었는지 말할 수 없다면 그건 파랑이 아니라 안개입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue is the easiest color to fool yourself with. If you can't say which asset you planted in, it isn't blue. It's fog."
+          }
+        }
+      }
+    },
+    "파랑을 몇 칸 채우라는 말은 이 앱이 할 수 있는 말이 아닙니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telling you how many blue blocks to fill isn't this app's place."
+          }
+        }
+      }
+    },
+    "판 것보다 나았습니다. 다만 자산은 계속 회수되므로 이 배수는 앞으로 더 오릅니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Better than selling the time. And since assets keep returning, this will go on rising."
+          }
+        }
+      }
+    },
+    "판 시간 시급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sold-hour rate"
+          }
+        }
+      }
+    },
+    "판 시간 시급 (이번 달)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sold-hour rate (this month)"
+          }
+        }
+      }
+    },
+    "팔았다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sold"
+          }
+        }
+      }
+    },
+    "평소 같았던 한 주를 골라 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick a week that felt normal."
+          }
+        }
+      }
+    },
+    "평일 낮" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekday daytime"
+          }
+        }
+      }
+    },
+    "평일 아침" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekday mornings"
+          }
+        }
+      }
+    },
+    "평일 저녁" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekday evenings"
+          }
+        }
+      }
+    },
+    "하나의 점수로 합치는 순간 올릴 대상이 생기고, 사람은 점수를 올리려고 삶을 바꿉니다. 시간 점수 90점을 만들려고 사는 사람은 없습니다. 재무제표가 매출과 자산과 비용을 한 칸에 더하지 않는 것과 같은 이유로, 돈은 나란히만 둡니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merge them into one score and you have something to raise, and people change their lives to raise a score. Nobody lives to get 90 points in time. Financial statements don't add sales, assets and expenses into one box, and for the same reason the money here only sits side by side."
+          }
+        }
+      }
+    },
+    "하루 통근 (왕복)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily commute"
+          }
+        }
+      }
+    },
+    "하루는 24시간이고, 늘릴 수 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A day has 24 hours, and you can't add more."
+          }
+        }
+      }
+    },
+    "하지만 이 5만 원으로 출금을 판단하면 안 됩니다. 회사는 판 20시간이 아니라 매인 40시간에 돈을 줍니다. 5만 원을 손에 쥐려면 여전히 두 시간을 앉아 있어야 합니다. 가사 대행에 5만 원을 쓰고 «내 시급이 5만 원이니 본전»이라고 계산하면, 실제로는 두 시간을 주고 한 시간을 산 것입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "But don't judge withdrawals by that $50. Your employer pays for the 40 hours you're tied up, not the 20 you sold. To hold $50 you still have to sit there for two hours. Spend $50 on an hour of cleaning, tell yourself «I earn $50 an hour, so I broke even», and you've really traded two hours for one."
+          }
+        }
+      }
+    },
+    "한 주 동안 무엇을 팔았나요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What did you sell during the week?"
+          }
+        }
+      }
+    },
+    "한 주 묻기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask About My Week"
+          }
+        }
+      }
+    },
+    "한 칸씩 채울 필요는 없습니다. 네 가지만 묻고, 기억나는 것만 칠하면 됩니다. 나머지는 안개로 남습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You don't have to fill it in block by block. We'll ask four things. Paint only what you remember, and the rest stays fog."
+          }
+        }
+      }
+    },
+    "합산할 수 없는 것을 합산하지 않기 때문입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Because it doesn't add up things that can't be added."
+          }
+        }
+      }
+    },
+    "환율" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rates"
+          }
+        }
+      }
+    },
+    "환율 — 초록을 돈으로 살 때만 쓴다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rates — only for buying back green"
+          }
+        }
+      }
+    },
+    "회수 기록은 «자산»에 있습니다. 한 주가 아니라 자산의 수명을 단위로 읽어야 하는 숫자이기 때문입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Returns are recorded in «Assets», because they only make sense over the life of an asset, not a single week."
+          }
+        }
+      }
+    },
+    "회수 없이 끝냈다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ended with nothing returned"
+          }
+        }
+      }
+    },
+    "회수 종류" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kind of return"
+          }
+        }
+      }
+    },
+    "회수가 오기 전에는 시급을 계산하지 않습니다. 계산하면 반드시 0원이 나오고, 그 0원이 아직 값이 없는 일을 그만두게 만듭니다. 회수가 한 번이라도 실현된 뒤에만 시간당 얼마였는지 물어봅니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hourly rate is worked out before something returns. It would always be zero, and that zero makes you quit things that aren't worth anything yet. Only after a first return do we ask what each hour earned."
+          }
+        }
+      }
+    },
+    "회수액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount returned"
+          }
+        }
+      }
+    },
+    "회수액을 적으면 그 태그의 파란 칸 전체로 소급 배분" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the amount and it's spread back over every blue block with that tag"
+          }
+        }
+      }
+    },
+    "흐름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trend"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
