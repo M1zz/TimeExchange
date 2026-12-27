@@ -25,6 +25,11 @@ struct WeeklyReadingView: View {
         Week.throughIndex(monday: board.monday, calendar: calendar)
     }
 
+    private var thisWeek: MyTime { MyTime(monday: board.monday, cells: allCells, calendar: calendar) }
+
+    /// 읽을 것이 하나도 없는 주. 칸이 없어도 출금만 남은 주는 비어 있지 않다.
+    private var isBlankWeek: Bool { thisWeek.recorded == 0 && reading.withdrawals.isEmpty }
+
     private var recentWeeks: [MyTime] { MyTime.recentWeeks(cells: allCells, calendar: calendar) }
 
     private var profile: RateProfile {
@@ -54,13 +59,20 @@ struct WeeklyReadingView: View {
                 ScrollView {
                     VStack(spacing: 14) {
                         weekBar
-                        MyTimePanel(time: MyTime(monday: board.monday, cells: allCells, calendar: calendar))
+                        if isBlankWeek {
+                            Text("이 주에는 칠한 칸이 없습니다.")
+                                .font(.body)
+                                .foregroundStyle(Palette.mute)
+                                .padding(.vertical, 24)
+                        } else {
+                            MyTimePanel(time: thisWeek)
+                        }
                         if recentWeeks.count > 1 {
                             MyTimeTrend(weeks: recentWeeks, monday: Bindable(board).monday)
                         }
-                        readingPanel
-                        recoveryPanel
-                        principle
+                        if !isBlankWeek { readingPanel }
+                        if allCells.contains(where: { $0.color == .seed }) { recoveryPanel }
+                        if !isBlankWeek { principle }
                     }
                     .padding(16)
                     .padding(.bottom, 60)
@@ -98,14 +110,16 @@ struct WeeklyReadingView: View {
 
     // MARK: 다섯 줄
 
+    /// 없는 색의 줄은 뺀다. 누린 시간만은 0칸이어도 남긴다. 없었다는 것 자체가 읽을 거리다.
     private var readingPanel: some View {
-        Panel(title: "색마다 붙은 돈은 합산하지 않습니다") {
+        let r = reading
+        return Panel(title: "색마다 붙은 돈은 합산하지 않습니다") {
             VStack(alignment: .leading, spacing: 16) {
-                soldLine
-                seedLine
+                if r.soldCells > 0 { soldLine }
+                if r.seedCells > 0 { seedLine }
                 joyLine
-                withdrawalLine
-                fogLine
+                if r.careCells > 0 || !r.withdrawals.isEmpty { careLine }
+                if r.fogCells > 0 { fogLine }
             }
         }
     }
@@ -113,44 +127,40 @@ struct WeeklyReadingView: View {
     private var soldLine: some View {
         let r = reading
         return line(dot: Palette.sold) {
-            if r.soldCells == 0 {
-                Text("판 시간이 없는 주입니다.")
-            } else {
-                Text("노랑 \(r.soldCells)칸")
-                    .fontWeight(.semibold)
+            Text("노랑 \(r.soldCells)칸")
+                .fontWeight(.semibold)
+                .monospacedDigit()
+
+            // 전표가 붙은 노랑 — 금액이 칸에서 직접 관측된다.
+            if r.soldPricedCells > 0 {
+                Text("전표 \(r.soldPricedCells)칸에 \(Fmt.won(r.soldTotal)) · 칸당 실측 \(Fmt.won(r.soldPerCell))")
                     .monospacedDigit()
+                sub(r.soldTags.map { "\($0.tag) 칸당 \(Fmt.won($0.perCell))" }.joined(separator: " · "))
+                if r.soldTagsDiverge {
+                    sub("단가가 다른 노랑이 섞여 있습니다. 어느 노랑을 줄일지가 여기서 나옵니다.")
+                }
+            }
 
-                // 전표가 붙은 노랑 — 금액이 칸에서 직접 관측된다.
-                if r.soldPricedCells > 0 {
-                    Text("전표 \(r.soldPricedCells)칸에 \(Fmt.won(r.soldTotal)) · 칸당 실측 \(Fmt.won(r.soldPerCell))")
+            // 월급 노랑 — 금액이 칸에 없고 그 달의 월급에서 배분된다.
+            ForEach(r.salaryMonths) { m in
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("월급 \(m.cellsThisWeek)칸 · 칸당 \(Fmt.won(m.perCell)) · 시간당 \(Fmt.won(m.perHour))")
                         .monospacedDigit()
-                    sub(r.soldTags.map { "\($0.tag) 칸당 \(Fmt.won($0.perCell))" }.joined(separator: " · "))
-                    if r.soldTagsDiverge {
-                        sub("단가가 다른 노랑이 섞여 있습니다. 어느 노랑을 줄일지가 여기서 나옵니다.")
+                    sub(m.isPartial
+                        ? "\(m.label) 실수령 \(Fmt.won(m.monthlyPay)) 중 \(m.elapsedDays)/\(m.daysInMonth)일치 \(Fmt.won(m.pay))을 월급 칸 \(m.cellsInMonth)개(\(Fmt.hours(m.hoursInMonth)))로 나눔"
+                        : "\(m.label) 실수령 \(Fmt.won(m.pay))을 월급 칸 \(m.cellsInMonth)개(\(Fmt.hours(m.hoursInMonth)))로 나눔")
+                    if r.laborRate > 0 {
+                        sub(gapSentence(soldRate: m.perHour, laborRate: r.laborRate), tint: Palette.sold)
                     }
                 }
+            }
+            if r.salaryCells > 0 && r.laborRate > 0 {
+                sub("출금 판단에는 여전히 구속 시급을 씁니다. 밀도가 올라간 것이지 한 시간을 되사는 값이 싸진 것은 아닙니다.")
+                sub("그 달에 아직 칠하지 않은 날이 있으면 이 값은 실제보다 높게 나옵니다.")
+            }
 
-                // 월급 노랑 — 금액이 칸에 없고 그 달의 월급에서 배분된다.
-                ForEach(r.salaryMonths) { m in
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("월급 \(m.cellsThisWeek)칸 · 칸당 \(Fmt.won(m.perCell)) · 시간당 \(Fmt.won(m.perHour))")
-                            .monospacedDigit()
-                        sub(m.isPartial
-                            ? "\(m.label) 실수령 \(Fmt.won(m.monthlyPay)) 중 \(m.elapsedDays)/\(m.daysInMonth)일치 \(Fmt.won(m.pay))을 월급 칸 \(m.cellsInMonth)개(\(Fmt.hours(m.hoursInMonth)))로 나눔"
-                            : "\(m.label) 실수령 \(Fmt.won(m.pay))을 월급 칸 \(m.cellsInMonth)개(\(Fmt.hours(m.hoursInMonth)))로 나눔")
-                        if r.laborRate > 0 {
-                            sub(gapSentence(soldRate: m.perHour, laborRate: r.laborRate), tint: Palette.sold)
-                        }
-                    }
-                }
-                if r.salaryCells > 0 && r.laborRate > 0 {
-                    sub("출금 판단에는 여전히 구속 시급을 씁니다. 밀도가 올라간 것이지 한 시간을 되사는 값이 싸진 것은 아닙니다.")
-                    sub("그 달에 아직 칠하지 않은 날이 있으면 이 값은 실제보다 높게 나옵니다.")
-                }
-
-                if r.soldPricedCells == 0 && r.salaryCells == 0 {
-                    sub("아직 전표가 없습니다. 칸을 눌러 입금액을 붙이거나 월급 칸으로 표시하면 단가가 계산됩니다.")
-                }
+            if r.soldPricedCells == 0 && r.salaryCells == 0 {
+                sub("아직 전표가 없습니다. 칸을 눌러 입금액을 붙이거나 월급 칸으로 표시하면 단가가 계산됩니다.")
             }
         }
     }
@@ -172,20 +182,16 @@ struct WeeklyReadingView: View {
     private var seedLine: some View {
         let r = reading
         return line(dot: Palette.seed) {
-            if r.seedCells == 0 {
-                Text("심은 시간이 없는 주입니다.")
-            } else {
-                Text("파랑 \(r.seedCells)칸")
-                    .fontWeight(.semibold)
-                    .monospacedDigit()
-                Text("일일 평가 없음. 회수가 실현될 때만 소급합니다.")
-                VStack(alignment: .leading, spacing: 2) {
-                    ForEach(r.seedTags) { t in
-                        if t.recovered > 0 {
-                            sub("\(t.tag): 전 기간 \(t.cellsAllTime)칸 · 회수 \(Fmt.won(t.recovered)) → 칸당 \(Fmt.won(t.perCell))")
-                        } else {
-                            sub("\(t.tag): \(t.cellsThisWeek)칸 · 회수 전 (0원이 정상)")
-                        }
+            Text("파랑 \(r.seedCells)칸")
+                .fontWeight(.semibold)
+                .monospacedDigit()
+            Text("일일 평가 없음. 회수가 실현될 때만 소급합니다.")
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(r.seedTags) { t in
+                    if t.recovered > 0 {
+                        sub("\(t.tag): 전 기간 \(t.cellsAllTime)칸 · 회수 \(Fmt.won(t.recovered)) → 칸당 \(Fmt.won(t.perCell))")
+                    } else {
+                        sub("\(t.tag): \(t.cellsThisWeek)칸 · 회수 전 (0원이 정상)")
                     }
                 }
             }
@@ -208,14 +214,12 @@ struct WeeklyReadingView: View {
         }
     }
 
-    private var withdrawalLine: some View {
+    private var careLine: some View {
         let r = reading
         return line(dot: Palette.care) {
-            Text("출금")
-                .fontWeight(.semibold)
-            if r.withdrawals.isEmpty {
-                sub("이번 주 출금 없음. 초록 칸을 눌러 지불액을 넣으면 여기 기록됩니다.")
-            } else {
+            if !r.withdrawals.isEmpty {
+                Text("출금")
+                    .fontWeight(.semibold)
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(r.withdrawals) { w in
                         VStack(alignment: .leading, spacing: 2) {
@@ -234,7 +238,9 @@ struct WeeklyReadingView: View {
                 .font(.body)
             }
             if r.careCells > 0 {
-                sub("초록 \(r.careCells)칸 · 운영비 \(Fmt.won(r.careCost))")
+                Text("초록 \(r.careCells)칸" + (r.careCost > 0 ? " · 운영비 \(Fmt.won(r.careCost))" : ""))
+                    .fontWeight(.semibold)
+                    .monospacedDigit()
             }
         }
     }
@@ -242,14 +248,10 @@ struct WeeklyReadingView: View {
     private var fogLine: some View {
         let r = reading
         return line(dot: Palette.fog) {
-            if r.fogCells == 0 {
-                Text("안개 없음.")
-            } else {
-                Text("안개 \(r.fogCells)칸")
-                    .fontWeight(.semibold)
-                    .monospacedDigit()
-                sub("돈은 붙이지 않습니다. 개수만 셉니다. 지나간 \(r.pastCells)칸 중 \(r.fogCells)칸.")
-            }
+            Text("안개 \(r.fogCells)칸")
+                .fontWeight(.semibold)
+                .monospacedDigit()
+            sub("돈은 붙이지 않습니다. 개수만 셉니다. 지나간 \(r.pastCells)칸 중 \(r.fogCells)칸.")
         }
     }
 

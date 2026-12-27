@@ -142,12 +142,8 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var soldRateSection: some View {
-        Section("판 시간 시급 (이번 달)") {
-            if salaryCellsThisMonth.isEmpty {
-                Text("아직 월급 칸이 없습니다. 색칠판에서 출근한 시간을 노랑으로 칠하고 전표에서 «이 칸은 월급에서 나옵니다»를 켜면, 매인 시간이 아니라 실제로 판 시간으로 나눈 시급이 여기 나옵니다.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            } else {
+        if !salaryCellsThisMonth.isEmpty {
+            Section("판 시간 시급 (이번 달)") {
                 LabeledContent("이번 달 월급 칸", value: "\(salaryCellsThisMonth.count)칸 · \(Fmt.hours(soldHoursThisMonth))")
                 LabeledContent("지금까지의 급여", value: "\(monthSpan.elapsed)/\(monthSpan.total)일 · \(Fmt.won(paySoFar))")
 

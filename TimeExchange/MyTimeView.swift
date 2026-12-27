@@ -1,18 +1,13 @@
 import SwiftUI
 
 /// «나를 위한 시간» 한 장. 색칠판과 주간 읽기가 같은 것을 쓴다.
+/// 칠한 칸이 없으면 아무것도 그리지 않는다.
 struct MyTimePanel: View {
     let time: MyTime
 
     var body: some View {
-        Panel(title: "나를 위한 시간") {
-            if time.recorded == 0 {
-                Text("아직 칠한 칸이 없어 알 수 없습니다.")
-                    .font(.body)
-                    .foregroundStyle(Palette.mute)
-            } else {
-                measured
-            }
+        if time.recorded > 0 {
+            Panel(title: "나를 위한 시간") { measured }
         }
     }
 
@@ -35,11 +30,13 @@ struct MyTimePanel: View {
                 row(Palette.joy, "누렸다", time.joy)
                 row(Palette.seed, "심었다", time.seed)
                 row(Palette.care, "나를 위한 돌봄", time.selfCare)
-                Text("그 밖의 시간")
-                    .font(.body)
-                    .foregroundStyle(Palette.mute)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, 8)
+                if time.mine < time.pastHours {
+                    Text("그 밖의 시간")
+                        .font(.body)
+                        .foregroundStyle(Palette.mute)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 8)
+                }
                 row(Palette.sold, "팔았다", time.sold)
                 row(Palette.care, "그 밖의 돌봄", time.otherCare)
                 row(Palette.fog, "안개", time.fog)
@@ -48,15 +45,19 @@ struct MyTimePanel: View {
         .monospacedDigit()
     }
 
+    /// 0시간인 줄은 그리지 않는다.
+    @ViewBuilder
     private func row(_ tint: Color, _ label: String, _ hours: Double) -> some View {
-        HStack(spacing: 8) {
-            ColorDot(color: tint)
-            Text(label).foregroundStyle(Palette.text)
-            Spacer()
-            Text(Fmt.wholeHours(hours)).foregroundStyle(Palette.mute)
+        if hours > 0 {
+            HStack(spacing: 8) {
+                ColorDot(color: tint)
+                Text(label).foregroundStyle(Palette.text)
+                Spacer()
+                Text(Fmt.wholeHours(hours)).foregroundStyle(Palette.mute)
+            }
+            .font(.body)
+            .accessibilityElement(children: .combine)
         }
-        .font(.body)
-        .accessibilityElement(children: .combine)
     }
 }
 

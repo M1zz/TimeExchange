@@ -102,9 +102,7 @@ struct LoomView: View {
                         if isBlankWeek { invitation }
                         loomGrid
                         palette
-                        if !isBlankWeek {
-                            MyTimePanel(time: MyTime(monday: board.monday, cells: allCells, calendar: calendar))
-                        }
+                        MyTimePanel(time: MyTime(monday: board.monday, cells: allCells, calendar: calendar))
                         legend
                     }
                     .padding(.horizontal, 16)
