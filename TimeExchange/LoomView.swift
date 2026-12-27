@@ -28,9 +28,9 @@ enum Tool: Hashable {
 
     var label: String {
         switch self {
-        case .ledger:          "전표"
+        case .ledger:          String(localized: "전표")
         case .color(let c):    c.label
-        case .fog:             "안개"
+        case .fog:             String(localized: "안개")
         }
     }
 
@@ -63,7 +63,7 @@ struct LoomView: View {
     @Environment(BoardState.self) private var board
     @State private var tool: Tool = .ledger
     @State private var target: CellSpot?
-    @State private var interviewing = false
+    @State private var showingSettings = false
 
     /// 전표가 붙어 있어 칠하기가 건너뛴 칸들. 손을 떼면 한꺼번에 물어본다.
     @State private var skipped: [CellSpot] = []
@@ -83,6 +83,8 @@ struct LoomView: View {
         Dictionary(allCells.map { (key($0.day, $0.slot), $0) }, uniquingKeysWith: { a, _ in a })
     }
 
+    private var myTime: MyTime { MyTime(monday: board.monday, cells: allCells, calendar: calendar) }
+
     private var profile: RateProfile {
         RateProfile(monthlyNetPay: monthlyNetPay,
                     weeklyWorkHours: weeklyWorkHours,
@@ -100,9 +102,9 @@ struct LoomView: View {
                     VStack(spacing: 14) {
                         header
                         if isBlankWeek { invitation }
+                        MyTimePanel(time: myTime)
                         loomGrid
                         palette
-                        MyTimePanel(time: MyTime(monday: board.monday, cells: allCells, calendar: calendar))
                         legend
                     }
                     .padding(.horizontal, 16)
@@ -114,17 +116,26 @@ struct LoomView: View {
             .toolbarBackground(Palette.bg, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showingSettings = true } label: { Label("설정", systemImage: "gearshape") }
+                }
+                if myTime.recorded > 0 {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        ShareWeekButton(title: board.weekTitle(calendar: calendar), time: myTime, cells: allCells)
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { interviewing = true } label: {
+                    Button { board.interviewing = true } label: {
                         Label("한 주 묻기", systemImage: "questionmark.bubble")
                     }
                 }
             }
         }
         .tint(Palette.text)
-        .sheet(isPresented: $interviewing) {
+        .sheet(isPresented: Bindable(board).interviewing) {
             WeekInterviewView(monday: board.monday, throughIndex: throughIndex)
         }
+        .sheet(isPresented: $showingSettings) { SettingsView() }
         .sheet(item: $target) { spot in
             LedgerSheet(day: calendar.startOfDay(for: days[spot.dayIndex]),
                         slot: spot.slot,
@@ -156,8 +167,8 @@ struct LoomView: View {
             .foregroundStyle(Palette.mute)
 
             Text(tool.isPaint
-                 ? "\(tool.label) 물감을 들었습니다. 칸을 문질러 칠하세요."
-                 : "칸을 누르면 전표가 열립니다. 아래에서 물감을 집으면 문질러 칠할 수 있습니다.")
+                 ? String(localized: "\(tool.label) 물감을 들었습니다. 칸을 문질러 칠하세요.")
+                 : String(localized: "칸을 누르면 전표가 열립니다. 아래에서 물감을 집으면 문질러 칠할 수 있습니다."))
                 .font(.body)
                 .foregroundStyle(Palette.mute)
         }
@@ -180,7 +191,7 @@ struct LoomView: View {
                 Text("한 칸씩 채울 필요는 없습니다. 네 가지만 묻고, 기억나는 것만 칠하면 됩니다. 나머지는 안개로 남습니다.")
                     .font(.body)
                     .foregroundStyle(Palette.mute)
-                Button { interviewing = true } label: {
+                Button { board.interviewing = true } label: {
                     Text("한 주 묻기")
                         .font(.body.weight(.semibold))
                         .frame(maxWidth: .infinity)
@@ -200,7 +211,7 @@ struct LoomView: View {
 
     // MARK: 그리드
 
-    private let labelW: CGFloat = 44
+    private let labelW: CGFloat = 52
     private let gap: CGFloat = 6
     private let headerH: CGFloat = 20
     private let cellH: CGFloat = 38
@@ -218,7 +229,7 @@ struct LoomView: View {
                         Color.clear.frame(width: labelW)
                         ForEach(Array(Week.dayLabels.enumerated()), id: \.offset) { i, label in
                             Text(label)
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundStyle(i == throughIndex ? Palette.text : Palette.mute)
                                 .fontWeight(i == throughIndex ? .bold : .regular)
                                 .frame(width: cellW)
@@ -229,7 +240,7 @@ struct LoomView: View {
                     ForEach(Slot.allCases) { slot in
                         HStack(spacing: gap) {
                             Text(slot.label)
-                                .font(.footnote)
+                                .font(.body)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                                 .foregroundStyle(Palette.mute)
@@ -278,7 +289,7 @@ struct LoomView: View {
         .opacity(future ? 0.25 : 1)
         .disabled(future)
         .accessibilityLabel("\(Week.dayLabels[col])요일 \(slot.label)")
-        .accessibilityValue(cell?.color.label ?? "안개")
+        .accessibilityValue(cell?.color.label ?? String(localized: "안개"))
     }
 
     /// 좌표를 칸으로 되돌린다. 그리드가 균등하므로 프레임을 모으지 않고 계산으로 찾는다.
@@ -367,7 +378,7 @@ struct LoomView: View {
                 .scaleEffect(on ? 1.1 : 1)
 
                 Text(t.label)
-                    .font(.footnote)
+                    .font(.body)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
             }
@@ -376,31 +387,31 @@ struct LoomView: View {
         }
         .buttonStyle(.plain)
         .animation(.easeOut(duration: 0.12), value: on)
-        .accessibilityLabel(t == .ledger ? "전표. 칸을 누르면 전표가 열립니다" : "\(t.label) 물감")
+        .accessibilityLabel(t == .ledger ? String(localized: "전표. 칸을 누르면 전표가 열립니다") : String(localized: "\(t.label) 물감"))
         .accessibilityAddTraits(on ? [.isSelected] : [])
     }
 
     // MARK: 범례
 
     private var legend: some View {
-        Panel(title: "색이 곧 계정과목입니다") {
+        Panel(title: "색이 뜻하는 것") {
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(TimeColor.allCases) { c in
                     HStack(spacing: 8) {
                         ColorDot(color: c.tint)
                         Text(c.label).foregroundStyle(Palette.text)
-                        Text(c.account).foregroundStyle(Palette.mute)
+                        Text(c.meaning).foregroundStyle(Palette.mute)
                     }
                     .font(.body)
                 }
                 HStack(spacing: 8) {
                     ColorDot(color: Palette.fog)
                     Text("안개").foregroundStyle(Palette.text)
-                    Text("기억이 안 나면 누수, 판단이 안 서면 미결").foregroundStyle(Palette.mute)
+                    Text("기억나지 않는 시간").foregroundStyle(Palette.mute)
                 }
                 .font(.body)
-                Text("점이 찍힌 칸에는 전표가 붙어 있습니다. 색마다 전표가 왜 다르게 생겼는지는 «개념» 탭에 있습니다.")
-                    .font(.subheadline)
+                Text("점이 찍힌 칸에는 전표가 붙어 있습니다.")
+                    .font(.body)
                     .foregroundStyle(Palette.mute)
                     .padding(.top, 2)
             }

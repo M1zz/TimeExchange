@@ -2,21 +2,33 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
-    @State private var board = BoardState()
+    @AppStorage("hasStarted") private var hasStarted = false
+    @Environment(\.modelContext) private var context
+    @Environment(BoardState.self) private var board
 
     var body: some View {
-        TabView {
-            LoomView()
-                .tabItem { Label("색칠판", systemImage: "square.grid.3x3.fill") }
-            WeeklyReadingView()
-                .tabItem { Label("주간 읽기", systemImage: "text.alignleft") }
-            AssetsView()
-                .tabItem { Label("자산", systemImage: "leaf") }
-            ConceptView()
-                .tabItem { Label("개념", systemImage: "book") }
-            SettingsView()
-                .tabItem { Label("환율", systemImage: "slider.horizontal.3") }
+        Group {
+            if hasStarted {
+                tabs
+            } else {
+                WelcomeView { hasStarted = true }
+            }
         }
-        .environment(board)
+        .onAppear {
+            // 이미 기록이 있는 사람에게는 처음 화면을 보이지 않는다.
+            let count = (try? context.fetchCount(FetchDescriptor<TimeCell>())) ?? 0
+            if count > 0 { hasStarted = true }
+        }
+    }
+
+    private var tabs: some View {
+        TabView(selection: Bindable(board).tab) {
+            LoomView()
+                .tabItem { Label("이번 주", systemImage: "square.grid.3x3.fill") }
+                .tag(BoardState.Tab.week)
+            TrendView()
+                .tabItem { Label("흐름", systemImage: "chart.bar.xaxis") }
+                .tag(BoardState.Tab.trend)
+        }
     }
 }

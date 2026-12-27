@@ -6,7 +6,7 @@ import SwiftUI
 /// 왜 네 숫자를 더하지 않는지를 모르면 며칠 쓰다 만다. 그 이유를 여기 모아 둔다.
 struct ConceptView: View {
     var body: some View {
-        NavigationStack {
+        Group {
             ZStack {
                 Palette.bg.ignoresSafeArea()
                 ScrollView {
@@ -85,7 +85,7 @@ struct ConceptView: View {
     private var fogChapter: some View {
         Panel {
             VStack(alignment: .leading, spacing: 12) {
-                headline(tint: Palette.fog, name: "안개", account: "기록되지 않은 시간")
+                headline(tint: Palette.fog, name: "안개", account: String(localized: "기록되지 않은 시간"))
                 Divider().overlay(Palette.line)
                 entry("무엇을 칠하나", "아무것도 칠하지 않은 칸이 안개입니다. 기억이 안 나거나, 무슨 색인지 판단이 안 서는 시간입니다.")
                 entry("전표에 적는 것", "없습니다. 안개에는 금액도 태그도 붙일 수 없습니다.")
@@ -102,7 +102,7 @@ struct ConceptView: View {
         }
     }
 
-    private func meaning(_ c: TimeColor) -> String {
+    private func meaning(_ c: TimeColor) -> LocalizedStringKey {
         switch c {
         case .sold: "시간을 내주고 돈을 받은 시간. 출근, 외주, 강의, 멘토링."
         case .seed: "오늘은 0원이지만 나중에 값이 될 수 있는 시간. 글, 코드, 배움, 관계."
@@ -111,7 +111,7 @@ struct ConceptView: View {
         }
     }
 
-    private func ledger(_ c: TimeColor) -> String {
+    private func ledger(_ c: TimeColor) -> LocalizedStringKey {
         switch c {
         case .sold: "입금액과 무엇을 팔았는지. 월급이면 금액 대신 «월급» 표시만 켭니다."
         case .seed: "태그만. 금액 칸이 아예 없습니다."
@@ -120,7 +120,7 @@ struct ConceptView: View {
         }
     }
 
-    private func reason(_ c: TimeColor) -> String {
+    private func reason(_ c: TimeColor) -> LocalizedStringKey {
         switch c {
         case .sold: """
         노랑은 다섯 색 중 유일하게 돈이 관측되는 색입니다. 칸이 쌓이면 추정 시급이 실측 시급이 됩니다. \
@@ -143,7 +143,7 @@ struct ConceptView: View {
         }
     }
 
-    private func caution(_ c: TimeColor) -> String {
+    private func caution(_ c: TimeColor) -> LocalizedStringKey {
         switch c {
         case .sold: "바쁠수록 노랑이 늘어납니다. 노랑이 많은 주가 좋은 주는 아닙니다. 노랑은 자본을 현금으로 바꾼 기록일 뿐입니다."
         case .seed: "파랑은 자기기만이 가장 쉬운 색입니다. 어느 자산에 심었는지 말할 수 없다면 그건 파랑이 아니라 안개입니다."
@@ -204,20 +204,20 @@ struct ConceptView: View {
                     twoRate("판 시간 시급", "월급 ÷ 실제로 노랑으로 칠한 시간", "관측만 하는 값", Palette.sold)
                 }
                 Divider().overlay(Palette.line)
-                body("40시간 매여서 100만원을 받는데 실제로 판 시간이 20시간이면, 판 시간 시급은 5만원입니다. 밀도가 두 배라는 뜻이고, 그 자체로는 좋은 신호입니다.")
-                body("하지만 이 5만원으로 출금을 판단하면 안 됩니다. 회사는 판 20시간이 아니라 매인 40시간에 돈을 줍니다. 5만원을 손에 쥐려면 여전히 네 시간을 앉아 있어야 합니다. 가사 대행에 5만원을 쓰고 «내 시급이 5만원이니 본전»이라고 계산하면, 실제로는 네 시간을 주고 한 시간을 산 것입니다.")
+                body("40시간 매여서 100만원을 받는데 실제로 판 시간이 20시간이면, 판 시간 시급은 5만 원입니다. 밀도가 두 배라는 뜻이고, 그 자체로는 좋은 신호입니다.")
+                body("하지만 이 5만 원으로 출금을 판단하면 안 됩니다. 회사는 판 20시간이 아니라 매인 40시간에 돈을 줍니다. 5만 원을 손에 쥐려면 여전히 네 시간을 앉아 있어야 합니다. 가사 대행에 5만 원을 쓰고 «내 시급이 5만 원이니 본전»이라고 계산하면, 실제로는 네 시간을 주고 한 시간을 산 것입니다.")
                 trap("예외가 하나 있습니다. 한 시간을 더 팔면 돈이 더 들어오는 사람 — 프리랜서나 시간당 계약 — 에게는 판 시간 시급이 진짜 판단 기준입니다. 월급쟁이는 한 시간 더 앉아 있어도 추가 수입이 0이므로 그렇지 않습니다.")
             }
         }
     }
 
-    private func twoRate(_ name: String, _ formula: String, _ use: String, _ tint: Color) -> some View {
+    private func twoRate(_ name: LocalizedStringKey, _ formula: LocalizedStringKey, _ use: LocalizedStringKey, _ tint: Color) -> some View {
         HStack(alignment: .top, spacing: 10) {
             RoundedRectangle(cornerRadius: 3).fill(tint).frame(width: 4).frame(maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 2) {
                 Text(name).font(.body.weight(.semibold)).foregroundStyle(Palette.text)
-                Text(formula).font(.subheadline).foregroundStyle(Palette.mute)
-                Text(use).font(.subheadline.weight(.semibold)).foregroundStyle(tint)
+                Text(formula).font(.body).foregroundStyle(Palette.mute)
+                Text(use).font(.body.weight(.semibold)).foregroundStyle(tint)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -288,15 +288,15 @@ struct ConceptView: View {
                 .frame(width: 42, height: 42)
             VStack(alignment: .leading, spacing: 2) {
                 Text(name).font(.title2.weight(.semibold)).foregroundStyle(Palette.text)
-                Text(account).font(.callout).foregroundStyle(Palette.mute)
+                Text(account).font(.body).foregroundStyle(Palette.mute)
             }
         }
     }
 
-    private func entry(_ label: String, _ text: String) -> some View {
+    private func entry(_ label: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Palette.mute)
             Text(text)
                 .font(.body)
@@ -305,14 +305,14 @@ struct ConceptView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func trap(_ text: String) -> some View {
+    private func trap(_ text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "exclamationmark.triangle")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Palette.sold)
                 .padding(.top, 2)
             Text(text)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Palette.mute)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -320,43 +320,43 @@ struct ConceptView: View {
         .background(Palette.bg, in: RoundedRectangle(cornerRadius: 10))
     }
 
-    private func body(_ text: String) -> some View {
+    private func body(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(.body)
             .foregroundStyle(Palette.text)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func formula(_ text: String) -> some View {
+    private func formula(_ text: LocalizedStringKey) -> some View {
         Text(text)
-            .font(.callout.monospaced())
+            .font(.body.monospaced())
             .foregroundStyle(Palette.text)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(10)
             .background(Palette.bg, in: RoundedRectangle(cornerRadius: 10))
     }
 
-    private func ratioRow(_ formula: String, _ meaning: String, _ tint: Color) -> some View {
+    private func ratioRow(_ formula: LocalizedStringKey, _ meaning: LocalizedStringKey, _ tint: Color) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Text(formula)
-                .font(.callout.monospaced().weight(.semibold))
+                .font(.body.monospaced().weight(.semibold))
                 .foregroundStyle(tint)
                 .frame(width: 128, alignment: .leading)
             Text(meaning)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Palette.mute)
         }
     }
 
-    private func dont(_ what: String, _ why: String) -> some View {
+    private func dont(_ what: LocalizedStringKey, _ why: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "minus")
-                .font(.footnote.weight(.bold))
+                .font(.body.weight(.bold))
                 .foregroundStyle(Palette.mute)
                 .padding(.top, 4)
             VStack(alignment: .leading, spacing: 2) {
                 Text(what).font(.body).foregroundStyle(Palette.text)
-                Text(why).font(.subheadline).foregroundStyle(Palette.mute)
+                Text(why).font(.body).foregroundStyle(Palette.mute)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

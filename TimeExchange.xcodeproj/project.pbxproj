@@ -136,9 +136,10 @@
 				};
 			};
 			buildConfigurationList = AA00000000000000000000B1 /* Build configuration list for PBXProject "TimeExchange" */;
-			developmentRegion = en;
+			developmentRegion = ko;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				ko,
 				en,
 				Base,
 			);

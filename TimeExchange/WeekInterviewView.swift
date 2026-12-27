@@ -10,30 +10,37 @@ import SwiftData
 struct WeekInterviewView: View {
     let monday: Date
     let throughIndex: Int
+    /// 끝까지 답하고 «마치기»를 눌렀을 때만 불린다. 중간에 닫으면 불리지 않는다.
+    var onFinish: () -> Void = {}
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \TimeCell.day) private var allCells: [TimeCell]
 
     @State private var step = 0
+    /// 이미 켜 둔 사람에게는 다시 권하지 않는다. 여기서 켠 스위치가 사라지지 않도록 열 때의 값만 본다.
+    @State private var reminderWasOn = UserDefaults.standard.bool(forKey: "reminderOn")
     /// 전표가 붙어 있어 손대지 않은 칸. 마지막에 한 번만 알린다.
     @State private var untouched = 0
 
+    @Environment(BoardState.self) private var board
+
     private let calendar = Calendar.current
+    private var weekTitle: String { board.weekTitle(calendar: calendar) }
 
     // MARK: 질문
 
     private struct Step {
         let color: TimeColor
-        let question: String
-        let hint: String
+        let question: LocalizedStringKey
+        let hint: LocalizedStringKey
     }
 
     /// 회상이 잘 되는 순서로 묻는다. 일정이 있는 노랑이 제일 선명하고, 사건인 빨강이 그 다음이다.
     /// 루틴인 초록이 제일 흐릿하므로 맨 뒤에 둔다.
     private let steps: [Step] = [
         Step(color: .sold,
-             question: "이번 주에 무엇을 팔았나요?",
+             question: "한 주 동안 무엇을 팔았나요?",
              hint: "시간을 내주고 돈을 받은 시간입니다. 출근, 외주, 강의, 멘토링."),
         Step(color: .joy,
              question: "누린 시간이 있었나요?",
@@ -114,7 +121,7 @@ struct WeekInterviewView: View {
                 HStack(spacing: 8) {
                     ColorDot(color: s.color.tint)
                     Text(s.color.label)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(s.color.tint)
                 }
                 Text(s.question)
@@ -129,7 +136,7 @@ struct WeekInterviewView: View {
             grid(for: s.color)
 
             Text("문질러 칠하세요. 기억나지 않으면 그냥 넘어가면 됩니다. 안 칠한 칸은 안개로 남습니다.")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Palette.mute)
         }
     }
@@ -164,18 +171,18 @@ struct WeekInterviewView: View {
     // MARK: 빠른 덩어리
 
     private struct Chunk: Identifiable {
-        let name: String
+        let id: String
+        let name: LocalizedStringKey
         let dayIndexes: [Int]
         let slots: [Slot]
-        var id: String { name }
     }
 
     private let chunkList: [Chunk] = [
-        Chunk(name: "평일 낮",   dayIndexes: [0, 1, 2, 3, 4], slots: [.forenoon, .lunch, .afternoon]),
-        Chunk(name: "평일 저녁", dayIndexes: [0, 1, 2, 3, 4], slots: [.lateAfternoon, .evening]),
-        Chunk(name: "평일 아침", dayIndexes: [0, 1, 2, 3, 4], slots: [.dawn, .morning]),
-        Chunk(name: "주말 낮",   dayIndexes: [5, 6],          slots: [.forenoon, .lunch, .afternoon]),
-        Chunk(name: "주말 저녁", dayIndexes: [5, 6],          slots: [.lateAfternoon, .evening])
+        Chunk(id: "weekday-day", name: "평일 낮",   dayIndexes: [0, 1, 2, 3, 4], slots: [.forenoon, .lunch, .afternoon]),
+        Chunk(id: "weekday-evening", name: "평일 저녁", dayIndexes: [0, 1, 2, 3, 4], slots: [.lateAfternoon, .evening]),
+        Chunk(id: "weekday-morning", name: "평일 아침", dayIndexes: [0, 1, 2, 3, 4], slots: [.dawn, .morning]),
+        Chunk(id: "weekend-day", name: "주말 낮",   dayIndexes: [5, 6],          slots: [.forenoon, .lunch, .afternoon]),
+        Chunk(id: "weekend-evening", name: "주말 저녁", dayIndexes: [5, 6],          slots: [.lateAfternoon, .evening])
     ]
 
     private func chunks(for color: TimeColor) -> some View {
@@ -187,7 +194,7 @@ struct WeekInterviewView: View {
                         toggle(chunk, color: color, currentlyFilled: filled)
                     } label: {
                         Text(chunk.name)
-                            .font(.subheadline.weight(.medium))
+                            .font(.body.weight(.medium))
                             .padding(.horizontal, 12).padding(.vertical, 8)
                             .background(filled ? color.tint : Palette.panel, in: Capsule())
                             .foregroundStyle(filled ? Palette.ink : Palette.text)
@@ -220,7 +227,7 @@ struct WeekInterviewView: View {
 
     // MARK: 격자
 
-    private let labelW: CGFloat = 44
+    private let labelW: CGFloat = 52
     private let gap: CGFloat = 6
     private let headerH: CGFloat = 20
     private let cellH: CGFloat = 34
@@ -238,7 +245,7 @@ struct WeekInterviewView: View {
                         Color.clear.frame(width: labelW)
                         ForEach(Array(Week.dayLabels.enumerated()), id: \.offset) { i, label in
                             Text(label)
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundStyle(i == throughIndex ? Palette.text : Palette.mute)
                                 .frame(width: cellW)
                         }
@@ -248,7 +255,7 @@ struct WeekInterviewView: View {
                     ForEach(Slot.allCases) { slot in
                         HStack(spacing: gap) {
                             Text(slot.label)
-                                .font(.footnote)
+                                .font(.body)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                                 .foregroundStyle(Palette.mute)
@@ -294,7 +301,7 @@ struct WeekInterviewView: View {
         .opacity(future ? 0.25 : 1)
         .disabled(future)
         .accessibilityLabel("\(Week.dayLabels[col])요일 \(slot.label)")
-        .accessibilityValue(cell?.color.label ?? "안개")
+        .accessibilityValue(cell?.color.label ?? String(localized: "안개"))
     }
 
     private func selfCareCell(col: Int, slot: Slot) -> some View {
@@ -319,7 +326,7 @@ struct WeekInterviewView: View {
         .buttonStyle(.plain)
         .disabled(!isCare)
         .accessibilityLabel("\(Week.dayLabels[col])요일 \(slot.label)")
-        .accessibilityValue(isCare ? (cell?.selfCare == nil ? "그 밖의 돌봄" : "나를 위한 돌봄") : "돌본 시간 아님")
+        .accessibilityValue(isCare ? (cell?.selfCare == nil ? String(localized: "그 밖의 돌봄") : String(localized: "나를 위한 돌봄")) : String(localized: "돌본 시간 아님"))
     }
 
     private func hit(_ p: CGPoint, cellW: CGFloat) -> CellSpot? {
@@ -367,60 +374,30 @@ struct WeekInterviewView: View {
     }
 
     private var summary: some View {
-        let painted = weekCells.count
-        let past = max(0, throughIndex + 1) * Slot.allCases.count
-        let fog = max(0, past - painted)
+        let time = MyTime(monday: monday, cells: allCells, calendar: calendar)
         return VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("여기까지입니다.")
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(Palette.text)
-                Text("지나간 \(past)칸 중 \(painted)칸을 칠했습니다.")
-                    .font(.body)
-                    .monospacedDigit()
-                    .foregroundStyle(Palette.mute)
-            }
+            Text(time.recorded > 0 ? String(localized: "이만큼이 나를 위한 시간이었습니다.") : String(localized: "아직 칠한 시간이 없습니다."))
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(Palette.text)
 
-            Panel {
-                VStack(alignment: .leading, spacing: 8) {
-                    ForEach(TimeColor.allCases) { c in
-                        let n = weekCells.filter { $0.color == c }.count
-                        HStack(spacing: 10) {
-                            ColorDot(color: c.tint)
-                            Text(c.label).foregroundStyle(Palette.text)
-                            Spacer()
-                            Text("\(n)칸").monospacedDigit().foregroundStyle(Palette.mute)
-                        }
-                        .font(.body)
-                    }
-                    Divider().overlay(Palette.line)
-                    HStack(spacing: 10) {
-                        ColorDot(color: Palette.fog)
-                        Text("안개").foregroundStyle(Palette.text)
-                        Spacer()
-                        Text("\(fog)칸").monospacedDigit().foregroundStyle(Palette.mute)
-                    }
-                    .font(.body)
-                }
-            }
+            MyTimePanel(time: time)
 
-            Panel {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("안개 \(fog)칸은 실패가 아닙니다.")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Palette.text)
-                    Text("기억나지 않는 시간에 색을 지어내면 그 순간부터 장부가 아니라 소설이 됩니다. 하루를 전부 인지하는 것은 이 앱의 목표가 아닙니다.")
-                        .font(.body)
-                        .foregroundStyle(Palette.mute)
-                    Text("돈이 붙는 칸은 색칠판에서 눌러 전표를 붙이면 됩니다. 안 붙여도 색은 남습니다.")
-                        .font(.subheadline)
-                        .foregroundStyle(Palette.mute)
-                }
+            Text(time.recorded > 0
+                 ? String(localized: "많고 적음에 정답은 없습니다. 여기가 출발점입니다.")
+                 : String(localized: "뒤로 가서 기억나는 것 하나만 칠해도 됩니다."))
+                .font(.body)
+                .foregroundStyle(Palette.mute)
+
+            if time.recorded > 0 {
+                ShareWeekButton(title: weekTitle, time: time, cells: allCells)
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                if !reminderWasOn { Panel { ReminderToggle() } }
             }
 
             if untouched > 0 {
                 Text("전표가 붙어 있던 \(untouched)칸은 그대로 두었습니다. 색을 바꾸려면 색칠판에서 하세요.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Palette.sold)
             }
         }
@@ -444,8 +421,8 @@ struct WeekInterviewView: View {
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Palette.line))
                     .foregroundStyle(Palette.text)
             }
-            Button(isSummary ? "마치기" : (isSelfCare ? "다 됐습니다" : "다음")) {
-                if isSummary { dismiss() } else { move(1) }
+            Button(isSummary ? String(localized: "마치기") : (isSelfCare ? String(localized: "다 됐습니다") : String(localized: "다음"))) {
+                if isSummary { onFinish(); dismiss() } else { move(1) }
             }
             .font(.body.weight(.semibold))
             .frame(maxWidth: .infinity)

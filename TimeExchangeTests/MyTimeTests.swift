@@ -88,4 +88,43 @@ final class MyTimeTests: XCTestCase {
         XCTAssertEqual(weeks.map(\.monday), [Fixture.day(-14), Fixture.day(-7), Fixture.day(0)])
         XCTAssertEqual(weeks.map(\.mine), [2, 0, 7])
     }
+
+    func test_첫_주와_최근_주는_다_지나간_주만_견준다() {
+        let cells = [
+            TimeCell(day: Fixture.day(-14), slot: .lunch, color: .seed),    // 첫 주 2
+            TimeCell(day: Fixture.day(-7), slot: .evening, color: .joy),    // 최근 주 3
+            TimeCell(day: Fixture.day(0), slot: .night, color: .joy)        // 아직 끝나지 않은 이번 주
+        ]
+        let pair = MyTime.firstAndLatest(cells: cells, today: Fixture.day(1), calendar: Fixture.calendar)
+        XCTAssertEqual(pair?.first.mine, 2)
+        XCTAssertEqual(pair?.latest.mine, 3)
+    }
+
+    func test_지나간_주가_하나뿐이면_견주지_않는다() {
+        let cells = [
+            TimeCell(day: Fixture.day(-7), slot: .lunch, color: .seed),
+            TimeCell(day: Fixture.day(0), slot: .night, color: .joy)
+        ]
+        XCTAssertNil(MyTime.firstAndLatest(cells: cells, today: Fixture.day(1), calendar: Fixture.calendar))
+    }
+}
+
+final class ReminderTests: XCTestCase {
+    func test_고른_요일과_시각에_한_주에_한_번_울린다() {
+        let c = Reminder.trigger(weekday: 1, minutes: 20 * 60 + 30)
+        XCTAssertEqual(c, DateComponents(hour: 20, minute: 30, weekday: 1))
+    }
+}
+
+final class ShareImageTests: XCTestCase {
+    @MainActor
+    func test_한_주를_그림으로_만든다() throws {
+        let cells = [TimeCell(day: Fixture.day(0), slot: .night, color: .joy)]
+        let time = MyTime(monday: Fixture.monday, cells: cells, today: Fixture.day(7), calendar: Fixture.calendar)
+        let colors: [[TimeColor?]] = Array(repeating: Array(repeating: .joy, count: 8), count: 7)
+        let data = try ShareImage(title: "12월 21일", time: time, colors: colors).png()
+        let image = try XCTUnwrap(UIImage(data: data))
+        XCTAssertGreaterThan(image.size.width, 1000)
+        add(XCTAttachment(image: image))
+    }
 }

@@ -13,20 +13,30 @@ enum TimeColor: String, Codable, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .sold: "팔았다"
-        case .seed: "심었다"
-        case .joy:  "누렸다"
-        case .care: "돌봤다"
+        case .sold: String(localized: "팔았다")
+        case .seed: String(localized: "심었다")
+        case .joy:  String(localized: "누렸다")
+        case .care: String(localized: "돌봤다")
         }
     }
 
     /// 이 색이 장부에서 무엇으로 잡히는가.
     var account: String {
         switch self {
-        case .sold: "실현 수익"
-        case .seed: "자산에 심은 시간"
-        case .joy:  "배당의 원가"
-        case .care: "운영비 / 출금"
+        case .sold: String(localized: "실현 수익")
+        case .seed: String(localized: "자산에 심은 시간")
+        case .joy:  String(localized: "배당의 원가")
+        case .care: String(localized: "운영비 / 출금")
+        }
+    }
+
+    /// 회계를 모르는 사람에게 하는 설명.
+    var meaning: String {
+        switch self {
+        case .sold: String(localized: "돈을 받고 내준 시간")
+        case .seed: String(localized: "나중을 위해 쓴 시간")
+        case .joy:  String(localized: "놀고 쉬고 좋아한 시간")
+        case .care: String(localized: "생활을 돌본 시간")
         }
     }
 
@@ -57,14 +67,14 @@ enum Slot: Int, Codable, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .dawn:          "새벽"
-        case .morning:       "아침"
-        case .forenoon:      "오전"
-        case .lunch:         "점심"
-        case .afternoon:     "오후"
-        case .lateAfternoon: "늦오후"
-        case .evening:       "저녁"
-        case .night:         "밤"
+        case .dawn:          String(localized: "새벽")
+        case .morning:       String(localized: "아침")
+        case .forenoon:      String(localized: "오전")
+        case .lunch:         String(localized: "점심")
+        case .afternoon:     String(localized: "오후")
+        case .lateAfternoon: String(localized: "늦오후")
+        case .evening:       String(localized: "저녁")
+        case .night:         String(localized: "밤")
         }
     }
 
@@ -175,17 +185,17 @@ enum RecoveryKind: String, Codable, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .money:  "돈"
-        case .time:   "시간"
-        case .closed: "접음"
+        case .money:  String(localized: "돈")
+        case .time:   String(localized: "recovery.time", defaultValue: "시간")
+        case .closed: String(localized: "접음")
         }
     }
 
     var detail: String {
         switch self {
-        case .money:  "이 자산에서 돈이 들어왔다"
-        case .time:   "이 자산 덕분에 앞으로 쓸 시간이 줄었다"
-        case .closed: "회수 없이 끝냈다"
+        case .money:  String(localized: "이 자산에서 돈이 들어왔다")
+        case .time:   String(localized: "이 자산 덕분에 앞으로 쓸 시간이 줄었다")
+        case .closed: String(localized: "회수 없이 끝냈다")
         }
     }
 }
@@ -223,7 +233,7 @@ final class Recovery {
         switch kind {
         case .money:  Fmt.won(won)
         case .time:   Fmt.hours(hours)
-        case .closed: "접음"
+        case .closed: String(localized: "접음")
         }
     }
 }
@@ -234,8 +244,8 @@ final class Recovery {
 enum ExchangeKind: String, Codable, CaseIterable {
     case deposit, withdrawal
 
-    var label: String { self == .deposit ? "입금" : "출금" }
-    var subtitle: String { self == .deposit ? "시간 → 돈" : "돈 → 시간" }
+    var label: String { self == .deposit ? String(localized: "입금") : String(localized: "출금") }
+    var subtitle: String { self == .deposit ? String(localized: "시간 → 돈") : String(localized: "돈 → 시간") }
     var symbol: String { self == .deposit ? "arrow.down.to.line" : "arrow.up.from.line" }
 }
 
@@ -305,7 +315,7 @@ final class Exchange {
 
 /// 환율 입력값의 기본치. UserDefaults 키는 각 뷰의 @AppStorage 이름과 같다.
 enum RateDefaults {
-    static let monthlyNetPay = 3_500_000.0
+    static let monthlyNetPay = Fmt.isKorean ? 3_500_000.0 : 3_500.0
     static let weeklyWorkHours = 40.0
     static let workDaysPerMonth = 22.0
     static let dailyCommuteHours = 1.5
@@ -359,7 +369,11 @@ struct RateProfile {
 // MARK: - 주 계산
 
 enum Week {
-    static let dayLabels = ["월", "화", "수", "목", "금", "토", "일"]
+    /// 월요일부터의 짧은 요일 이름.
+    static let dayLabels: [String] = {
+        let symbols = Calendar.current.shortStandaloneWeekdaySymbols   // 일요일부터
+        return Array(symbols[1...]) + [symbols[0]]
+    }()
 
     /// 그 날이 속한 주의 월요일 자정. ko_KR 캘린더가 일요일 시작이어도 그리드는 월요일에서 시작한다.
     static func monday(of date: Date, calendar: Calendar = .current) -> Date {
@@ -386,7 +400,7 @@ enum Week {
         return (c.year ?? 0) * 100 + (c.month ?? 0)
     }
 
-    static func monthLabel(_ key: Int) -> String { "\(key % 100)월" }
+    static func monthLabel(_ key: Int) -> String { Calendar.current.standaloneMonthSymbols[key % 100 - 1] }
 }
 
 // MARK: - 표기
@@ -400,15 +414,26 @@ enum Fmt {
     }()
 
     static func won(_ v: Double) -> String {
-        (decimal.string(from: NSNumber(value: v.rounded())) ?? "0") + "원"
+        guard isKorean else {
+            return v.formatted(.currency(code: currencyCode).precision(.fractionLength(0)))
+        }
+        return (decimal.string(from: NSNumber(value: v.rounded())) ?? "0") + "원"
     }
+
+    /// 앱이 한국어로 보이는가. 금액을 «원»으로 읽고 한글로 풀어 주는 것은 이때만이다.
+    static let isKorean = Bundle.main.preferredLocalizations.first?.hasPrefix("ko") ?? true
+    private static let currencyCode = Locale.current.currency?.identifier ?? "USD"
+    static let currencyUnit = isKorean ? "원" : currencyCode
+
+    static func day(_ date: Date) -> String { date.formatted(.dateTime.month().day()) }
+
     static func hours(_ v: Double, signed: Bool = false) -> String {
         let s = String(format: "%.1f", abs(v))
         if signed { return (v >= 0 ? "+" : "−") + s + "h" }
         return (v < 0 ? "−" : "") + s + "h"
     }
     /// 칸의 길이는 모두 정수 시간이므로 소수점 없이 읽는다.
-    static func wholeHours(_ v: Double) -> String { String(format: "%.0f시간", v) }
+    static func wholeHours(_ v: Double) -> String { String(localized: "\(Int(v.rounded()))시간") }
     static func ratio(_ v: Double) -> String { String(format: "%.2f", v) }
     static func percent(_ v: Double) -> String { String(format: "%.0f%%", v) }
 

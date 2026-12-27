@@ -152,7 +152,7 @@ struct WeeklyReading {
         r.soldPricedCells = priced.count
         r.soldTotal = priced.reduce(0) { $0 + ($1.won ?? 0) }
         var soldByTag: [String: [TimeCell]] = [:]
-        for cell in priced { soldByTag[tagKey(cell, fallback: "기타"), default: []].append(cell) }
+        for cell in priced { soldByTag[tagKey(cell, fallback: String(localized: "기타")), default: []].append(cell) }
         var soldLines: [SoldTag] = []
         for (tag, cells) in soldByTag {
             let total: Double = cells.reduce(0) { $0 + ($1.won ?? 0) }
@@ -196,9 +196,9 @@ struct WeeklyReading {
         r.seedCells = seedThisWeek.count
         let seedAllTime = allCells.filter { $0.color == .seed }
         var allTimeCount: [String: Int] = [:]
-        for cell in seedAllTime { allTimeCount[tagKey(cell, fallback: "무태그"), default: 0] += 1 }
+        for cell in seedAllTime { allTimeCount[tagKey(cell, fallback: String(localized: "무태그")), default: 0] += 1 }
         var weekCount: [String: Int] = [:]
-        for cell in seedThisWeek { weekCount[tagKey(cell, fallback: "무태그"), default: 0] += 1 }
+        for cell in seedThisWeek { weekCount[tagKey(cell, fallback: String(localized: "무태그")), default: 0] += 1 }
         var recovered: [String: Double] = [:]
         for rec in recoveries where rec.kind == .money { recovered[rec.tag, default: 0] += rec.won }
         let seedTagNames: Set<String> = Set(allTimeCount.keys).union(weekCount.keys)

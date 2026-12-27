@@ -74,14 +74,14 @@ struct KeyboardDoneButton: ToolbarContent {
 
 /// 패널 한 장. 데모의 section에 해당한다.
 struct Panel<Content: View>: View {
-    var title: String?
+    var title: LocalizedStringKey?
     @ViewBuilder var content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let title {
                 Text(title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .tracking(0.6)
                     .foregroundStyle(Palette.mute)
             }

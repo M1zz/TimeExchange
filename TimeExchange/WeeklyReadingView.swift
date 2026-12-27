@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// 주간 읽기. 나를 위한 시간을 먼저 재고, 그 아래 다섯 줄을 나란히 둔다. 총점은 없다.
+/// 주간 읽기. 색마다 붙은 돈을 다섯 줄로 나란히 둔다. 총점은 없다.
 struct WeeklyReadingView: View {
     @Environment(\.modelContext) private var context
     @Environment(BoardState.self) private var board
@@ -30,8 +30,6 @@ struct WeeklyReadingView: View {
     /// 읽을 것이 하나도 없는 주. 칸이 없어도 출금만 남은 주는 비어 있지 않다.
     private var isBlankWeek: Bool { thisWeek.recorded == 0 && reading.withdrawals.isEmpty }
 
-    private var recentWeeks: [MyTime] { MyTime.recentWeeks(cells: allCells, calendar: calendar) }
-
     private var profile: RateProfile {
         RateProfile(monthlyNetPay: monthlyNetPay,
                     weeklyWorkHours: weeklyWorkHours,
@@ -53,7 +51,7 @@ struct WeeklyReadingView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Group {
             ZStack {
                 Palette.bg.ignoresSafeArea()
                 ScrollView {
@@ -64,11 +62,6 @@ struct WeeklyReadingView: View {
                                 .font(.body)
                                 .foregroundStyle(Palette.mute)
                                 .padding(.vertical, 24)
-                        } else {
-                            MyTimePanel(time: thisWeek)
-                        }
-                        if recentWeeks.count > 1 {
-                            MyTimeTrend(weeks: recentWeeks, monday: Bindable(board).monday)
                         }
                         if !isBlankWeek { readingPanel }
                         if allCells.contains(where: { $0.color == .seed }) { recoveryPanel }
@@ -135,9 +128,9 @@ struct WeeklyReadingView: View {
             if r.soldPricedCells > 0 {
                 Text("전표 \(r.soldPricedCells)칸에 \(Fmt.won(r.soldTotal)) · 칸당 실측 \(Fmt.won(r.soldPerCell))")
                     .monospacedDigit()
-                sub(r.soldTags.map { "\($0.tag) 칸당 \(Fmt.won($0.perCell))" }.joined(separator: " · "))
+                sub(r.soldTags.map { String(localized: "\($0.tag) 칸당 \(Fmt.won($0.perCell))") }.joined(separator: " · "))
                 if r.soldTagsDiverge {
-                    sub("단가가 다른 노랑이 섞여 있습니다. 어느 노랑을 줄일지가 여기서 나옵니다.")
+                    sub(String(localized: "단가가 다른 노랑이 섞여 있습니다. 어느 노랑을 줄일지가 여기서 나옵니다."))
                 }
             }
 
@@ -147,20 +140,20 @@ struct WeeklyReadingView: View {
                     Text("월급 \(m.cellsThisWeek)칸 · 칸당 \(Fmt.won(m.perCell)) · 시간당 \(Fmt.won(m.perHour))")
                         .monospacedDigit()
                     sub(m.isPartial
-                        ? "\(m.label) 실수령 \(Fmt.won(m.monthlyPay)) 중 \(m.elapsedDays)/\(m.daysInMonth)일치 \(Fmt.won(m.pay))을 월급 칸 \(m.cellsInMonth)개(\(Fmt.hours(m.hoursInMonth)))로 나눔"
-                        : "\(m.label) 실수령 \(Fmt.won(m.pay))을 월급 칸 \(m.cellsInMonth)개(\(Fmt.hours(m.hoursInMonth)))로 나눔")
+                        ? String(localized: "\(m.label) 실수령 \(Fmt.won(m.monthlyPay)) 중 \(m.elapsedDays)/\(m.daysInMonth)일치 \(Fmt.won(m.pay))을 월급 칸 \(m.cellsInMonth)개(\(Fmt.hours(m.hoursInMonth)))로 나눔")
+                        : String(localized: "\(m.label) 실수령 \(Fmt.won(m.pay))을 월급 칸 \(m.cellsInMonth)개(\(Fmt.hours(m.hoursInMonth)))로 나눔"))
                     if r.laborRate > 0 {
                         sub(gapSentence(soldRate: m.perHour, laborRate: r.laborRate), tint: Palette.sold)
                     }
                 }
             }
             if r.salaryCells > 0 && r.laborRate > 0 {
-                sub("출금 판단에는 여전히 구속 시급을 씁니다. 밀도가 올라간 것이지 한 시간을 되사는 값이 싸진 것은 아닙니다.")
-                sub("그 달에 아직 칠하지 않은 날이 있으면 이 값은 실제보다 높게 나옵니다.")
+                sub(String(localized: "출금 판단에는 여전히 구속 시급을 씁니다. 밀도가 올라간 것이지 한 시간을 되사는 값이 싸진 것은 아닙니다."))
+                sub(String(localized: "그 달에 아직 칠하지 않은 날이 있으면 이 값은 실제보다 높게 나옵니다."))
             }
 
             if r.soldPricedCells == 0 && r.salaryCells == 0 {
-                sub("아직 전표가 없습니다. 칸을 눌러 입금액을 붙이거나 월급 칸으로 표시하면 단가가 계산됩니다.")
+                sub(String(localized: "아직 전표가 없습니다. 칸을 눌러 입금액을 붙이거나 월급 칸으로 표시하면 단가가 계산됩니다."))
             }
         }
     }
@@ -170,13 +163,13 @@ struct WeeklyReadingView: View {
         guard laborRate > 0, soldRate > 0 else { return "" }
         let gap = (soldRate - laborRate) / laborRate * 100
         if gap < 1 {
-            return "구속 시급 \(Fmt.won(laborRate))/h과 거의 같습니다. 매인 시간을 거의 다 팔고 있습니다."
+            return String(localized: "구속 시급 \(Fmt.won(laborRate))/h과 거의 같습니다. 매인 시간을 거의 다 팔고 있습니다.")
         }
         // 두 배를 넘는 간극은 밀도가 아니라 대개 기록 누락이다. 그걸 성과로 읽으면 안 된다.
         if gap > 100 {
-            return "구속 시급 \(Fmt.won(laborRate))/h의 \(Fmt.ratio(soldRate / laborRate))배입니다. 이 정도 차이는 대개 그 달을 아직 다 칠하지 않았다는 뜻입니다."
+            return String(localized: "구속 시급 \(Fmt.won(laborRate))/h의 \(Fmt.ratio(soldRate / laborRate))배입니다. 이 정도 차이는 대개 그 달을 아직 다 칠하지 않았다는 뜻입니다.")
         }
-        return "구속 시급 \(Fmt.won(laborRate))/h보다 \(Fmt.percent(gap)) 높습니다. 관측이지 판단이 아닙니다."
+        return String(localized: "구속 시급 \(Fmt.won(laborRate))/h보다 \(Fmt.percent(gap)) 높습니다. 관측이지 판단이 아닙니다.")
     }
 
     private var seedLine: some View {
@@ -189,9 +182,9 @@ struct WeeklyReadingView: View {
             VStack(alignment: .leading, spacing: 2) {
                 ForEach(r.seedTags) { t in
                     if t.recovered > 0 {
-                        sub("\(t.tag): 전 기간 \(t.cellsAllTime)칸 · 회수 \(Fmt.won(t.recovered)) → 칸당 \(Fmt.won(t.perCell))")
+                        sub(String(localized: "\(t.tag): 전 기간 \(t.cellsAllTime)칸 · 회수 \(Fmt.won(t.recovered)) → 칸당 \(Fmt.won(t.perCell))"))
                     } else {
-                        sub("\(t.tag): \(t.cellsThisWeek)칸 · 회수 전 (0원이 정상)")
+                        sub(String(localized: "\(t.tag): \(t.cellsThisWeek)칸 · 회수 전 (0원이 정상)"))
                     }
                 }
             }
@@ -204,12 +197,12 @@ struct WeeklyReadingView: View {
             if r.joyCells == 0 {
                 Text("누린 시간이 한 칸도 없습니다.")
                     .fontWeight(.semibold)
-                sub("배당 없는 투자만 한 주입니다.")
+                sub(String(localized: "배당 없는 투자만 한 주입니다."))
             } else {
                 Text("빨강 \(r.joyCells)칸, 배당 원가 \(Fmt.won(r.joyCost))")
                     .fontWeight(.semibold)
                     .monospacedDigit()
-                sub("이 시간의 가치는 계산하지 않습니다. 원가만 압니다.")
+                sub(String(localized: "이 시간의 가치는 계산하지 않습니다. 원가만 압니다."))
             }
         }
     }
@@ -230,7 +223,7 @@ struct WeeklyReadingView: View {
                                 Text("→")
                                 ColorDot(color: w.to.tint)
                             }
-                            sub("번÷산 \(Fmt.ratio(w.ratio)) · 순증 \(Fmt.hours(w.netHours, signed: true))",
+                            sub(String(localized: "번÷산 \(Fmt.ratio(w.ratio)) · 순증 \(Fmt.hours(w.netHours, signed: true))"),
                                 tint: w.netHours >= 0 ? Palette.care : Palette.joy)
                         }
                     }
@@ -238,7 +231,7 @@ struct WeeklyReadingView: View {
                 .font(.body)
             }
             if r.careCells > 0 {
-                Text("초록 \(r.careCells)칸" + (r.careCost > 0 ? " · 운영비 \(Fmt.won(r.careCost))" : ""))
+                Text(r.careCost > 0 ? String(localized: "초록 \(r.careCells)칸 · 운영비 \(Fmt.won(r.careCost))") : String(localized: "초록 \(r.careCells)칸"))
                     .fontWeight(.semibold)
                     .monospacedDigit()
             }
@@ -251,7 +244,7 @@ struct WeeklyReadingView: View {
             Text("안개 \(r.fogCells)칸")
                 .fontWeight(.semibold)
                 .monospacedDigit()
-            sub("돈은 붙이지 않습니다. 개수만 셉니다. 지나간 \(r.pastCells)칸 중 \(r.fogCells)칸.")
+            sub(String(localized: "돈은 붙이지 않습니다. 개수만 셉니다. 지나간 \(r.pastCells)칸 중 \(r.fogCells)칸."))
         }
     }
 
@@ -267,7 +260,7 @@ struct WeeklyReadingView: View {
 
     private func sub(_ text: String, tint: Color = Palette.mute) -> some View {
         Text(text)
-            .font(.subheadline)
+            .font(.body)
             .foregroundStyle(tint)
             .monospacedDigit()
     }
@@ -277,7 +270,7 @@ struct WeeklyReadingView: View {
     private var recoveryPanel: some View {
         Panel(title: "심은 것은 «자산»에서 본다") {
             VStack(alignment: .leading, spacing: 10) {
-                Text("회수 기록은 «자산» 탭으로 옮겼습니다. 한 주가 아니라 자산의 수명을 단위로 읽어야 하는 숫자이기 때문입니다.")
+                Text("회수 기록은 «자산»에 있습니다. 한 주가 아니라 자산의 수명을 단위로 읽어야 하는 숫자이기 때문입니다.")
                     .font(.body)
                     .foregroundStyle(Palette.mute)
                 Text("거기서는 돈뿐 아니라 돌아온 시간과 배당 칸도 함께 셉니다. 그리고 아직 아무것도 돌려주지 않은 자산을 이름으로 말해 줍니다.")

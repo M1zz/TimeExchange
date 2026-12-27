@@ -61,19 +61,12 @@ struct LedgerSheet: View {
     }
 
     private var title: String {
-        guard let color else { return "안개" }
+        guard let color else { return String(localized: "안개") }
         return color.label + " — " + color.account
     }
 
-    private static let dayFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "ko_KR")
-        f.dateFormat = "M월 d일 EEEE"
-        return f
-    }()
-
     private var whereLine: some View {
-        Text("\(Self.dayFormatter.string(from: day)) · \(slot.label) \(slot.clock)")
+        Text(verbatim: "\(day.formatted(.dateTime.month().day().weekday(.wide))) · \(slot.label) \(slot.clock)")
             .font(.body)
             .foregroundStyle(Palette.mute)
     }
@@ -93,7 +86,7 @@ struct LedgerSheet: View {
             if willDiscardLedger {
                 Label("색을 바꾸면 이 칸에 붙어 있던 전표는 지워집니다. 계정과목이 바뀌었는데 전표를 이월하는 것은 회계상 틀리기 때문입니다.",
                       systemImage: "exclamationmark.triangle")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Palette.sold)
             }
         }
@@ -113,7 +106,7 @@ struct LedgerSheet: View {
                     .fill(tint)
                     .frame(width: 28, height: 28)
                     .overlay(Circle().strokeBorder(on ? Palette.text : .clear, lineWidth: 2))
-                Text(label).font(.footnote).lineLimit(1).minimumScaleFactor(0.75)
+                Text(label).font(.body).lineLimit(1).minimumScaleFactor(0.75)
             }
             .foregroundStyle(on ? Palette.text : Palette.mute)
             .frame(maxWidth: .infinity)
@@ -154,7 +147,7 @@ struct LedgerSheet: View {
             Toggle(isOn: $fromSalary) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("이 칸은 월급에서 나옵니다").foregroundStyle(Palette.text)
-                    Text("출근해서 판 시간").font(.subheadline).foregroundStyle(Palette.mute)
+                    Text("출근해서 판 시간").font(.body).foregroundStyle(Palette.mute)
                 }
             }
             .tint(Palette.sold)
@@ -167,7 +160,7 @@ struct LedgerSheet: View {
                     .font(.body)
                     .foregroundStyle(Palette.mute)
                 Text("출근한 시간을 전부 노랑으로 칠할 필요는 없습니다. 회사에서 배운 시간은 파랑, 회의와 잡무는 초록, 기억나지 않는 시간은 안개입니다. 노랑이 줄면 칸당 단가는 올라갑니다.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Palette.mute)
             }
             .listRowBackground(Palette.panel)
@@ -198,7 +191,7 @@ struct LedgerSheet: View {
                     HStack(spacing: 6) {
                         ForEach(seedTags, id: \.self) { tag in
                             Button(tag) { tagText = tag }
-                                .font(.subheadline)
+                                .font(.body)
                                 .padding(.horizontal, 10).padding(.vertical, 5)
                                 .background(Palette.seed.opacity(0.18), in: Capsule())
                                 .foregroundStyle(Palette.text)
@@ -212,8 +205,8 @@ struct LedgerSheet: View {
             Text("파랑은 오늘 0원이 정상입니다. 금액 칸이 없는 것은 실수가 아니라 원칙입니다. 심은 시간을 매일 평가하면 아직 값이 없는 일을 그만두게 됩니다.")
                 .font(.body)
                 .foregroundStyle(Palette.mute)
-            Text("수익이 실현되면 «주간 읽기»의 회수 기록에서 이 태그의 파란 칸 전체로 소급 배분됩니다.")
-                .font(.subheadline)
+            Text("수익이 실현되면 «자산»의 회수 기록에서 이 태그의 파란 칸 전체로 소급 배분됩니다.")
+                .font(.body)
                 .foregroundStyle(Palette.mute)
         }
         .listRowBackground(Palette.panel)
@@ -233,7 +226,7 @@ struct LedgerSheet: View {
                     HStack(spacing: 6) {
                         ForEach(seedTags, id: \.self) { tag in
                             Button(tag) { tagText = tag }
-                                .font(.subheadline)
+                                .font(.body)
                                 .padding(.horizontal, 10).padding(.vertical, 5)
                                 .background(Palette.seed.opacity(0.18), in: Capsule())
                                 .foregroundStyle(Palette.text)
@@ -241,8 +234,8 @@ struct LedgerSheet: View {
                     }
                 }
             }
-            Text("그냥 논 시간이면 비워 둡니다. 심은 것이 즐거운 시간으로 돌아온 경우에만 잇습니다. «자산» 탭에서 배당 칸으로 세어집니다.")
-                .font(.subheadline)
+            Text("그냥 논 시간이면 비워 둡니다. 심은 것이 즐거운 시간으로 돌아온 경우에만 잇습니다. «자산»에서 배당 칸으로 세어집니다.")
+                .font(.body)
                 .foregroundStyle(Palette.mute)
         }
         .listRowBackground(Palette.panel)
@@ -304,9 +297,9 @@ struct LedgerSheet: View {
                     tint: boughtRate <= laborRate ? Palette.care : Palette.joy)
                 row("순증", Fmt.hours(net, signed: true), tint: net >= 0 ? Palette.care : Palette.joy)
                 Text(net >= 0
-                     ? "내 시급보다 싸게 샀습니다. 시간이 실제로 늘어납니다."
-                     : "내 시급보다 비싸게 샀습니다. 하루는 길어진 느낌이지만 다른 날에서 빌려온 시간입니다.")
-                    .font(.subheadline)
+                     ? String(localized: "내 시급보다 싸게 샀습니다. 시간이 실제로 늘어납니다.")
+                     : String(localized: "내 시급보다 비싸게 샀습니다. 하루는 길어진 느낌이지만 다른 날에서 빌려온 시간입니다."))
+                    .font(.body)
                     .foregroundStyle(Palette.mute)
             }
             .listRowBackground(Palette.panel)
@@ -320,12 +313,12 @@ struct LedgerSheet: View {
         .listRowBackground(Palette.panel)
     }
 
-    private func swapButton(_ target: TimeColor, _ label: String) -> some View {
+    private func swapButton(_ target: TimeColor, _ label: LocalizedStringKey) -> some View {
         Button {
             toColor = (toColor == target) ? nil : target
         } label: {
             Text(label)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Palette.ink)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 9)
@@ -338,25 +331,25 @@ struct LedgerSheet: View {
 
     // MARK: 입력
 
-    private func amountField(text: Binding<String>, placeholder: String) -> some View {
+    private func amountField(text: Binding<String>, placeholder: LocalizedStringKey) -> some View {
         VStack(alignment: .trailing, spacing: 3) {
             HStack {
                 TextField(placeholder, text: text)
                     .keyboardType(.numberPad)
                     .multilineTextAlignment(.trailing)
                     .foregroundStyle(Palette.text)
-                Text("원").foregroundStyle(Palette.mute)
+                Text(Fmt.currencyUnit).foregroundStyle(Palette.mute)
             }
             // 0을 하나 더 치거나 덜 치는 실수는 숫자를 다시 봐서는 잘 안 잡힌다. 소리내어 읽어야 잡힌다.
-            if let v = parse(text.wrappedValue), v > 0 {
-                Text(Fmt.korean(v) + "원")
-                    .font(.subheadline)
+            if Fmt.isKorean, let v = parse(text.wrappedValue), v > 0 {
+                Text(verbatim: Fmt.korean(v) + "원")
+                    .font(.body)
                     .foregroundStyle(Palette.mute)
             }
         }
     }
 
-    private func row(_ label: String, _ value: String, tint: Color = Palette.text) -> some View {
+    private func row(_ label: LocalizedStringKey, _ value: String, tint: Color = Palette.text) -> some View {
         HStack {
             Text(label).foregroundStyle(Palette.mute)
             Spacer()
@@ -419,7 +412,7 @@ struct LedgerSheet: View {
         if color == .care, let cost = parse(costText), cost > 0, let to = toColor {
             context.insert(Exchange(kind: .withdrawal,
                                     date: day,
-                                    title: "\(slot.label) 칸을 삼",
+                                    title: String(localized: "\(slot.label) 칸을 삼"),
                                     won: cost,
                                     hours: hours,
                                     myRateAtTime: laborRate,

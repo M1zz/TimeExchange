@@ -32,7 +32,7 @@ struct AssetsView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Group {
             ZStack {
                 Palette.bg.ignoresSafeArea()
                 ScrollView {
@@ -94,11 +94,11 @@ struct AssetsView: View {
                 Spacer()
                 if a.closed {
                     Text("접음")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Palette.mute)
                 } else if let age = a.age(today: .now) {
-                    Text(age == 0 ? "이번 주에 심음" : "심은 지 \(age)주")
-                        .font(.subheadline)
+                    Text(age == 0 ? String(localized: "이번 주에 심음") : String(localized: "심은 지 \(age)주"))
+                        .font(.body)
                         .foregroundStyle(Palette.mute)
                 }
             }
@@ -113,18 +113,18 @@ struct AssetsView: View {
     private func returns(_ a: AssetLedger) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             returnRow(tint: Palette.sold, label: "돈으로",
-                      value: a.money > 0 ? Fmt.won(a.money) : "0원",
-                      detail: a.moneyPerHour.map { "시간당 \(Fmt.won($0))" })
+                      value: Fmt.won(a.money),
+                      detail: a.moneyPerHour.map { String(localized: "시간당 \(Fmt.won($0))") })
             returnRow(tint: Palette.care, label: "시간으로",
                       value: Fmt.hours(a.timeBack),
-                      detail: a.timeBack > 0 ? "앞으로 안 써도 되는 시간" : nil)
+                      detail: a.timeBack > 0 ? String(localized: "앞으로 안 써도 되는 시간") : nil)
             returnRow(tint: Palette.joy, label: "배당으로",
-                      value: a.dividendCells > 0 ? "빨강 \(a.dividendCells)칸 · \(Fmt.hours(a.dividendHours))" : "빨강 0칸",
-                      detail: a.dividendCells > 0 ? "값은 매기지 않습니다. 세기만 합니다." : nil)
+                      value: a.dividendCells > 0 ? String(localized: "빨강 \(a.dividendCells)칸 · \(Fmt.hours(a.dividendHours))") : String(localized: "빨강 0칸"),
+                      detail: a.dividendCells > 0 ? String(localized: "값은 매기지 않습니다. 세기만 합니다.") : nil)
         }
     }
 
-    private func returnRow(tint: Color, label: String, value: String, detail: String?) -> some View {
+    private func returnRow(tint: Color, label: LocalizedStringKey, value: String, detail: String?) -> some View {
         HStack(alignment: .top, spacing: 10) {
             ColorDot(color: tint).padding(.top, 5)
             Text(label)
@@ -134,7 +134,7 @@ struct AssetsView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(value).font(.body.weight(.semibold)).monospacedDigit().foregroundStyle(Palette.text)
                 if let detail {
-                    Text(detail).font(.subheadline).monospacedDigit().foregroundStyle(Palette.mute)
+                    Text(detail).font(.body).monospacedDigit().foregroundStyle(Palette.mute)
                 }
             }
         }
@@ -147,7 +147,7 @@ struct AssetsView: View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(Array(statusLines(a).enumerated()), id: \.offset) { _, line in
                 Text(line.text)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(line.tint)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -158,39 +158,39 @@ struct AssetsView: View {
 
     private func statusLines(_ a: AssetLedger) -> [(text: String, tint: Color)] {
         if a.closed {
-            return [("접었습니다. 심은 \(Fmt.hours(a.hours))는 회수되지 않았습니다.", Palette.text),
-                    ("실패가 아니라 정보입니다. 접은 자산이 있어야 남은 자산의 숫자가 정직해집니다.", Palette.mute)]
+            return [(String(localized: "접었습니다. 심은 \(Fmt.hours(a.hours))는 회수되지 않았습니다."), Palette.text),
+                    (String(localized: "실패가 아니라 정보입니다. 접은 자산이 있어야 남은 자산의 숫자가 정직해집니다."), Palette.mute)]
         }
 
         var lines: [(String, Color)] = []
 
         if let perHour = a.moneyPerHour, laborRate > 0 {
             let ratio = perHour / laborRate
-            lines.append(("심은 시간당 \(Fmt.won(perHour)). 구속 시급 \(Fmt.won(laborRate))의 \(Fmt.ratio(ratio))배입니다.", Palette.text))
+            lines.append((String(localized: "심은 시간당 \(Fmt.won(perHour)). 구속 시급 \(Fmt.won(laborRate))의 \(Fmt.ratio(ratio))배입니다."), Palette.text))
             lines.append((ratio >= 1
-                          ? "판 것보다 나았습니다. 다만 자산은 계속 회수되므로 이 배수는 앞으로 더 오릅니다."
-                          : "아직 파는 것보다 못합니다. 자산은 계속 회수되므로 지금 접을 이유는 되지 않습니다.",
+                          ? String(localized: "판 것보다 나았습니다. 다만 자산은 계속 회수되므로 이 배수는 앞으로 더 오릅니다.")
+                          : String(localized: "아직 파는 것보다 못합니다. 자산은 계속 회수되므로 지금 접을 이유는 되지 않습니다."),
                           Palette.mute))
         } else if a.hasReturn {
-            lines.append(("돌아오기 시작했습니다.", Palette.text))
+            lines.append((String(localized: "돌아오기 시작했습니다."), Palette.text))
             if a.money == 0 {
-                lines.append(("돈으로는 아직 0원입니다. 시간과 배당으로 먼저 돌아오는 자산도 있습니다.", Palette.mute))
+                lines.append((String(localized: "돈으로는 아직 0원입니다. 시간과 배당으로 먼저 돌아오는 자산도 있습니다."), Palette.mute))
             }
         } else {
             let age = a.age(today: .now) ?? 0
-            lines.append(("\(age)주째, 아직 아무것도 돌아오지 않았습니다.", Palette.text))
+            lines.append((String(localized: "\(age)주째, 아직 아무것도 돌아오지 않았습니다."), Palette.text))
             switch age {
             case ..<4:
-                lines.append(("이릅니다. 파랑은 원래 늦게 돌아옵니다. 지금 평가할 것이 없는 것이 정상입니다.", Palette.mute))
+                lines.append((String(localized: "이릅니다. 파랑은 원래 늦게 돌아옵니다. 지금 평가할 것이 없는 것이 정상입니다."), Palette.mute))
             case 4..<13:
-                lines.append(("아직 이르다고 볼 수 있습니다. 다만 무엇이 돌아와야 하는지는 지금 정해 두는 편이 낫습니다.", Palette.mute))
+                lines.append((String(localized: "아직 이르다고 볼 수 있습니다. 다만 무엇이 돌아와야 하는지는 지금 정해 두는 편이 낫습니다."), Palette.mute))
             default:
-                lines.append(("접을지, 더 심을지 정할 때입니다. 결정을 미루는 것도 이 자산에 시간을 쓰는 일입니다.", Palette.sold))
+                lines.append((String(localized: "접을지, 더 심을지 정할 때입니다. 결정을 미루는 것도 이 자산에 시간을 쓰는 일입니다."), Palette.sold))
             }
         }
 
         if let idle = a.idle(today: .now), idle >= 4, !a.hasReturn {
-            lines.append(("마지막으로 심은 지 \(idle)주. 심는 것도 멈춰 있습니다.", Palette.sold))
+            lines.append((String(localized: "마지막으로 심은 지 \(idle)주. 심는 것도 멈춰 있습니다."), Palette.sold))
         }
         return lines.map { (text: $0.0, tint: $0.1) }
     }
@@ -209,12 +209,12 @@ struct AssetsView: View {
             .pickerStyle(.segmented)
 
             Text(kind.detail)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Palette.mute)
 
             HStack(spacing: 8) {
                 if kind != .closed {
-                    TextField(kind == .money ? "회수액 (원)" : "돌아온 시간 (h)",
+                    TextField(kind == .money ? String(localized: "회수액") : String(localized: "돌아온 시간 (h)"),
                               text: Binding(get: { draftValue[a.tag] ?? "" },
                                             set: { draftValue[a.tag] = $0 }))
                         .keyboardType(kind == .money ? .numberPad : .decimalPad)
@@ -223,7 +223,7 @@ struct AssetsView: View {
                         .background(Palette.bg, in: RoundedRectangle(cornerRadius: 8))
                         .foregroundStyle(Palette.text)
                 }
-                Button(kind == .closed ? "접기" : "기록") { record(a, kind: kind) }
+                Button(kind == .closed ? String(localized: "접기") : String(localized: "기록")) { record(a, kind: kind) }
                     .font(.body)
                     .padding(.horizontal, 14).padding(.vertical, 10)
                     .background(Palette.bg, in: RoundedRectangle(cornerRadius: 8))
@@ -231,9 +231,9 @@ struct AssetsView: View {
                     .foregroundStyle(kind == .closed ? Palette.joy : Palette.text)
             }
 
-            if kind == .money, let v = Double((draftValue[a.tag] ?? "").filter(\.isNumber)), v > 0 {
-                Text(Fmt.korean(v) + "원")
-                    .font(.subheadline)
+            if Fmt.isKorean, kind == .money, let v = Double((draftValue[a.tag] ?? "").filter(\.isNumber)), v > 0 {
+                Text(verbatim: Fmt.korean(v) + "원")
+                    .font(.body)
                     .foregroundStyle(Palette.mute)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
@@ -269,7 +269,7 @@ struct AssetsView: View {
                         Button { context.delete(rec) } label: { Image(systemName: "xmark.circle.fill") }
                             .buttonStyle(.plain)
                     }
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Palette.mute)
                 }
             }

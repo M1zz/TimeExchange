@@ -57,4 +57,18 @@ struct MyTime: Identifiable {
             .map { MyTime(monday: $0, cells: cells, today: today, calendar: calendar) }
         return Array(weeks.drop { $0.recorded == 0 })
     }
+
+    /// 처음 기록한 주와 가장 최근에 기록한 주. 다 지나간 주만 견준다.
+    /// 이틀 지난 이번 주를 첫 주와 나란히 놓으면 늘 줄어든 것처럼 보인다.
+    static func firstAndLatest(cells: [TimeCell],
+                               today: Date = .now,
+                               calendar: Calendar = .current) -> (first: MyTime, latest: MyTime)? {
+        let thisMonday = Week.monday(of: today, calendar: calendar)
+        let mondays = Set(cells.map { Week.monday(of: $0.day, calendar: calendar) }).filter { $0 < thisMonday }
+        guard let first = mondays.min(), let latest = mondays.max(), first < latest else { return nil }
+        func week(_ monday: Date) -> MyTime {
+            MyTime(monday: monday, cells: cells, today: today, calendar: calendar)
+        }
+        return (week(first), week(latest))
+    }
 }

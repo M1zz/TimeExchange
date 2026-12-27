@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// «나를 위한 시간» 한 장. 색칠판과 주간 읽기가 같은 것을 쓴다.
+/// «나를 위한 시간» 한 장. «이번 주»와 «한 주 묻기»가 같은 것을 쓴다.
 /// 칠한 칸이 없으면 아무것도 그리지 않는다.
 struct MyTimePanel: View {
     let time: MyTime
@@ -17,7 +17,9 @@ struct MyTimePanel: View {
                 Text(Fmt.wholeHours(time.mine))
                     .font(.largeTitle.weight(.bold))
                     .foregroundStyle(Palette.text)
-                Text("지나간 \(Fmt.wholeHours(time.pastHours)) 중 \(time.fog > 0 ? "적어도 " : "")\(Fmt.percent(time.share * 100))")
+                Text(time.fog > 0
+                     ? String(localized: "지나간 \(Fmt.wholeHours(time.pastHours)) 중 적어도 \(Fmt.percent(time.share * 100))")
+                     : String(localized: "지나간 \(Fmt.wholeHours(time.pastHours)) 중 \(Fmt.percent(time.share * 100))"))
                     .font(.body)
                     .foregroundStyle(Palette.mute)
             }
@@ -47,7 +49,7 @@ struct MyTimePanel: View {
 
     /// 0시간인 줄은 그리지 않는다.
     @ViewBuilder
-    private func row(_ tint: Color, _ label: String, _ hours: Double) -> some View {
+    private func row(_ tint: Color, _ label: LocalizedStringKey, _ hours: Double) -> some View {
         if hours > 0 {
             HStack(spacing: 8) {
                 ColorDot(color: tint)
@@ -64,7 +66,9 @@ struct MyTimePanel: View {
 /// 최근 몇 주의 흐름. 한 줄이 한 주이고, 누르면 그 주로 간다.
 struct MyTimeTrend: View {
     let weeks: [MyTime]
-    @Binding var monday: Date
+    /// 지금 보고 있는 주.
+    let monday: Date
+    let onSelect: (Date) -> Void
     /// 글자가 커져도 모든 막대가 같은 자리에서 시작하도록 양옆 칸의 너비를 고정한다.
     @ScaledMetric(relativeTo: .body) private var sideWidth: CGFloat = 66
 
@@ -72,7 +76,7 @@ struct MyTimeTrend: View {
         Panel(title: "주마다 나를 위한 시간") {
             VStack(spacing: 4) {
                 ForEach(weeks) { week in
-                    Button { monday = week.monday } label: { row(week) }
+                    Button { onSelect(week.monday) } label: { row(week) }
                         .buttonStyle(.plain)
                 }
             }
@@ -86,6 +90,8 @@ struct MyTimeTrend: View {
         let selected = week.monday == monday
         return HStack(spacing: 10) {
             Text(week.monday, format: .dateTime.month(.defaultDigits).day())
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 .frame(width: sideWidth, alignment: .leading)
             // 모든 주를 168시간에 맞춰 그려야 길이를 서로 견줄 수 있다.
             MyTimeBar(time: week, total: MyTime.hoursPerWeek)
