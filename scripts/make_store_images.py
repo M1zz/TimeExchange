@@ -16,14 +16,14 @@ SCREENS = {
     "ko": [("result", "이번 주, 나를 위한<br>시간은 몇 시간?", "질문 네 개면 알 수 있어요"),
            ("ask", "기억나는 것만<br>칠하면 끝", "매일 기록하지 않아도 됩니다"),
            ("trend", "첫 주와 요즘을<br>나란히", "주마다 어떻게 달라졌는지 보여요"),
-           ("week", "한 주가<br>다섯 가지 색으로", "팔고, 심고, 누리고, 돌본 시간")],
+           ("week", "한 주가<br>다섯 가지 색으로", "팔고, 심고, 누리고, 돌본 시간, 그리고 안개")],
     "en": [("result", "How much of this<br>week was yours?", "Four questions, one honest number"),
            ("ask", "Paint only what<br>you remember", "No daily tracking needed"),
            ("trend", "Your first week,<br>next to your latest", "See how each week compares"),
            ("week", "Your week<br>in five colors", "Sold, planted, enjoyed, tended, and fog")],
 }
 SEARCH = {"ko": ("주간 회고", "이번 주,<br>내 시간은<br>몇 시간?", "질문 네 개로 돌아보는 한 주"),
-          "en": ("Weekly review", "How much<br>of this week<br>was yours?", "Four questions, one honest number")}
+          "en": ("Weekly review", "How much<br>of this week<br>was yours?", "Four quick questions")}
 HEADER = {"ko": ("올해는 나를 위해", "한 주에 한 번,<br>내 시간을 찾는 질문"),
           "en": ("This year, for me", "Once a week,<br>find the time that’s yours")}
 
