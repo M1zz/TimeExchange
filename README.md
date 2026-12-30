@@ -1,6 +1,6 @@
 # 내 몫의 시간 (Time for Me)
 
-저장소와 번들 ID는 처음 이름인 TimeExchange를 그대로 쓴다.
+저장소 이름은 처음 이름인 TimeExchange를 그대로 쓴다. 번들 ID는 `com.devkoan.TimeForMe`다(옛 ID로 만든 스토어 앱이 삭제돼 다시 쓸 수 없다).
 
 시간을 **색으로** 기록하고, 색마다 다른 방식으로 돈을 붙이는 iOS 앱.
 

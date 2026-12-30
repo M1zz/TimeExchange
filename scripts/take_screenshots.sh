@@ -5,7 +5,7 @@
 set -e
 APP=$1 KIND=$2
 OUT=${0:a:h:h}/docs/screenshots/raw/$KIND
-BUNDLE=com.devkoan.TimeExchange
+BUNDLE=com.devkoan.TimeForMe
 typeset -A TYPE=(iphone iPhone-16-Pro-Max ipad iPad-Pro-13-inch-M5-12GB)
 ID=$(xcrun simctl create "MyTime Shots $KIND" com.apple.CoreSimulator.SimDeviceType.$TYPE[$KIND])
 trap 'xcrun simctl shutdown $ID 2>/dev/null; xcrun simctl delete $ID' EXIT
