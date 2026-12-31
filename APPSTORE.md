@@ -129,3 +129,17 @@ https://m1zz.github.io/TimeExchange/en/
 ### 개인정보처리방침 URL
 
 https://m1zz.github.io/TimeExchange/en/privacy.html
+
+## 연령 등급
+
+<!-- 사용자 확인 (2026-12-31): 내용 문항 전부 해당 없음. -->
+해당 없음
+
+## 카테고리
+
+라이프스타일
+
+## 콘텐츠 권한
+
+<!-- 사용자 확인 (2026-12-31): 남이 만든 그림 · 글꼴 · 음원 없음. -->
+없음
