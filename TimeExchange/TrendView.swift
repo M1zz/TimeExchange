@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 import SwiftData
 
@@ -5,6 +6,8 @@ import SwiftData
 struct TrendView: View {
     @Environment(BoardState.self) private var board
     @Query(sort: \TimeCell.day) private var cells: [TimeCell]
+    /// 미리 써 보기. 정식으로 낼 때 이 줄과 아래 조건을 걷어 낸다.
+    @AppStorage(LeeoPreview.key("trend.weekday")) private var showsWeekdays = false
 
     var body: some View {
         let weeks = MyTime.recentWeeks(cells: cells)
@@ -26,6 +29,9 @@ struct TrendView: View {
                     }
                     if !weeks.isEmpty {
                         MyTimeTrend(weeks: weeks, monday: board.monday) { board.open(week: $0) }
+                    }
+                    if showsWeekdays {
+                        WeekdayPanel(hours: MyTime.byWeekday(cells: cells))
                     }
                 }
                 .padding(16)

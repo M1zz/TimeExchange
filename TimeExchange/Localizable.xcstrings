@@ -912,6 +912,16 @@
         }
       }
     },
+    "다 지나간 최근 여덟 주를 더했습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Totals from your last eight finished weeks."
+          }
+        }
+      }
+    },
     "다만 출금 판단에는 쓰지 않습니다. 회사는 판 시간이 아니라 매인 시간 전체에 돈을 주기 때문입니다. 이 값으로 판단하면 모든 출금이 이득으로 보입니다." : {
       "localizations" : {
         "en" : {
@@ -2162,6 +2172,16 @@
         }
       }
     },
+    "어느 요일에 내 시간이 있었는지 흐름에서 봅니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See which days had time for you, in Trend."
+          }
+        }
+      }
+    },
     "어느 자산에 심었나" : {
       "localizations" : {
         "en" : {
@@ -2348,6 +2368,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Day"
+          }
+        }
+      }
+    },
+    "요일마다 나를 위한 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time for me by weekday"
           }
         }
       }

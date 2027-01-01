@@ -33,6 +33,10 @@ enum TimeSpec: LeeoAppSpec {
 
     /// 설정 ▸ 앞으로 만들 기능. id 는 바꾸지 않는다.
     static var roadmap: [LeeoRoadmapItem] {[
+        .init(id: "trend.weekday", status: .building,
+              title: String(localized: "요일마다 나를 위한 시간"),
+              detail: String(localized: "어느 요일에 내 시간이 있었는지 흐름에서 봅니다."),
+              preview: true),
         .init(id: "widget.week", status: .planned,
               title: String(localized: "홈 화면 위젯"),
               detail: String(localized: "앱을 열지 않고 나를 위한 시간을 홈 화면에서 봅니다.")),

@@ -18,6 +18,18 @@ enum Fixture {
 }
 
 final class MyTimeTests: XCTestCase {
+    func test_요일마다_다_지나간_최근_주만_더한다() {
+        let hours = MyTime.byWeekday(cells: [
+            TimeCell(day: Fixture.day(0), slot: .night, color: .joy),      // 월 7
+            TimeCell(day: Fixture.day(-7), slot: .lunch, color: .seed),    // 앞 주 월 2
+            TimeCell(day: Fixture.day(6), slot: .lunch, color: .joy),      // 일 2
+            TimeCell(day: Fixture.day(1), slot: .forenoon, color: .sold),  // 판 시간
+            TimeCell(day: Fixture.day(7), slot: .night, color: .joy),      // 이번 주
+            TimeCell(day: Fixture.day(-56), slot: .night, color: .joy)     // 아홉 주 전
+        ], today: Fixture.day(8), calendar: Fixture.calendar)
+        XCTAssertEqual(hours, [9, 0, 0, 0, 0, 0, 2])
+    }
+
     private func measure(_ cells: [TimeCell], today: Int, monday: Date = Fixture.monday) -> MyTime {
         MyTime(monday: monday, cells: cells, today: Fixture.day(today), calendar: Fixture.calendar)
     }

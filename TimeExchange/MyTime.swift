@@ -58,6 +58,23 @@ struct MyTime: Identifiable {
         return Array(weeks.drop { $0.recorded == 0 })
     }
 
+    /// 월요일부터 요일마다 나를 위한 시간을 더한다. 다 지나간 주만 센다.
+    /// 이번 주를 넣으면 이미 지나간 요일만 한 번 더 세어져 많아 보인다.
+    static func byWeekday(_ count: Int = 8,
+                          cells: [TimeCell],
+                          today: Date = .now,
+                          calendar: Calendar = .current) -> [Double] {
+        let thisMonday = Week.monday(of: today, calendar: calendar)
+        let first = calendar.date(byAdding: .day, value: -7 * count, to: thisMonday) ?? thisMonday
+        var hours = Array(repeating: 0.0, count: 7)
+        for cell in cells where cell.isMine {
+            let day = calendar.startOfDay(for: cell.day)
+            guard day >= first, day < thisMonday else { continue }
+            hours[(calendar.component(.weekday, from: day) + 5) % 7] += cell.slot.hours   // 월 = 0 … 일 = 6
+        }
+        return hours
+    }
+
     /// 처음 기록한 주와 가장 최근에 기록한 주. 다 지나간 주만 견준다.
     /// 이틀 지난 이번 주를 첫 주와 나란히 놓으면 늘 줄어든 것처럼 보인다.
     static func firstAndLatest(cells: [TimeCell],
