@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 import SwiftData
 
@@ -394,6 +395,12 @@ struct WeekInterviewView: View {
     }
 
     /// 돌본 칸이 없으면 고를 것도 없으므로 그 질문은 건너뛴다.
+    private func finish() {
+        LeeoAnalyticsCenter.track(.coreAction("week"))
+        onFinish()
+        dismiss()
+    }
+
     private func move(_ delta: Int) {
         step += delta
         if isSelfCare && !hasCare { step += delta }
@@ -412,7 +419,7 @@ struct WeekInterviewView: View {
                     .foregroundStyle(Palette.text)
             }
             Button(isSummary ? String(localized: "마치기") : (isSelfCare ? String(localized: "다 됐습니다") : String(localized: "다음"))) {
-                if isSummary { onFinish(); dismiss() } else { move(1) }
+                if isSummary { finish() } else { move(1) }
             }
             .font(.body.weight(.semibold))
             .frame(maxWidth: .infinity)

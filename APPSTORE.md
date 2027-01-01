@@ -52,7 +52,7 @@ DeployBar 가 이 파일을 읽어 스토어 페이지를 채운다.
 더 깊이 보고 싶다면
 시간에 붙은 돈을 적는 장부도 있습니다. 쓰지 않아도 됩니다.
 
-기록은 내 기기에만 저장됩니다. 회원 가입도 광고도 없습니다.
+칠한 시간과 금액은 내 기기와 내 iCloud에만 저장됩니다. 회원 가입도 광고도 없습니다.
 
 ### 지원 URL
 
@@ -116,7 +116,7 @@ If you like, get one reminder a week on the day and time you choose.
 Want to go deeper?
 There's also a ledger for the money attached to your time. You never have to use it.
 
-Your records stay on your device. No account and no ads.
+Your hours and amounts stay on your device and in your own iCloud. No account and no ads.
 
 ### 지원 URL
 

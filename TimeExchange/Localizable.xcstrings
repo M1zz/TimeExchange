@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "ko",
   "strings" : {
+    "${week} 나를 위한 시간 보기" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See my time for ${week}"
+          }
+        }
+      }
+    },
     "%@ %@" : {
       "localizations" : {
         "en" : {
@@ -201,6 +212,28 @@
         }
       }
     },
+    "https://m1zz.github.io/TimeExchange/ko/privacy.html" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://m1zz.github.io/TimeExchange/en/privacy.html"
+          }
+        }
+      }
+    },
+    "https://m1zz.github.io/TimeExchange/ko/support.html" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://m1zz.github.io/TimeExchange/en/support.html"
+          }
+        }
+      }
+    },
     "recovery.time" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -304,6 +337,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "When the account changes, carrying the slip over is bad bookkeeping. If a yellow payment follows a block into blue, the ledger starts to lie."
+          }
+        }
+      }
+    },
+    "고른 주에 나를 위해 쓴 시간을 알려 줍니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tells you how many hours were for you in the week you choose."
           }
         }
       }
@@ -564,6 +607,27 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Time for Me"
+          }
+        }
+      }
+    },
+    "나를 위한 시간 보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See My Time"
+          }
+        }
+      }
+    },
+    "나를 위한 시간은 %@시간입니다." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hours were for you."
           }
         }
       }
@@ -2088,6 +2152,16 @@
         }
       }
     },
+    "앱을 열지 않고 나를 위한 시간을 홈 화면에서 봅니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the time that was yours on the Home Screen, without opening the app."
+          }
+        }
+      }
+    },
     "어느 자산에 심었나" : {
       "localizations" : {
         "en" : {
@@ -2928,6 +3002,17 @@
         }
       }
     },
+    "주" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week"
+          }
+        }
+      }
+    },
     "주간 읽기" : {
       "localizations" : {
         "en" : {
@@ -3024,6 +3109,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "At least %2$@ of the %1$@ gone by"
+          }
+        }
+      }
+    },
+    "지난주" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "last week"
           }
         }
       }
@@ -3214,6 +3310,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "칠한 시간, 금액과 이름표" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The time you paint, amounts and tags"
           }
         }
       }
@@ -3464,6 +3570,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Because it doesn't add up things that can't be added."
+          }
+        }
+      }
+    },
+    "홈 화면 위젯" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Screen widget"
           }
         }
       }

@@ -1,0 +1,40 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "${applicationName}에서 나를 위한 시간 알려줘": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 나를 위한 시간 알려줘"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much time was mine in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 ${week} 나를 위한 시간 알려줘": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${week} 나를 위한 시간 알려줘"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much time was mine ${week} in ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

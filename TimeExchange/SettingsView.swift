@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 import SwiftData
 
@@ -39,6 +40,12 @@ struct SettingsView: View {
                 Section("기록") {
                     Button("출금 기록만 삭제", role: .destructive) { confirmExchanges = true }
                     Button("모든 기록 삭제", role: .destructive) { confirmEverything = true }
+                }
+                Section {
+                    NavigationLink(LeeoRoadmapText.entry) { LeeoRoadmapView<TimeSpec>() }
+                }
+                Section {
+                    LeeoSupportSection<TimeSpec>()
                 }
                 #if DEBUG
                 Section {

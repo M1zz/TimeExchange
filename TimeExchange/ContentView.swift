@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 import SwiftData
 
@@ -10,6 +11,9 @@ struct ContentView: View {
         Group {
             if hasStarted {
                 tabs
+                    .leeoCelebrations(appName: TimeSpec.displayName)
+                    .leeoSatisfactionCheck(TimeSpec.self)
+                    .leeoFeedbackReplyNotice(TimeSpec.self)
             } else {
                 WelcomeView { hasStarted = true }
             }
